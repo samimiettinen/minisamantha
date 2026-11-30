@@ -6,6 +6,8 @@ Two companion workflows have a different purpose: run the recommended **tekoalya
 
 ## 1. YouTube reading skill: transcript first
 
+[Install the optional owner-only caption reader](../../../extensions/youtube-reader/README.md). It registers summarize_youtube and includes the youtube-transcript skill.
+
 Recommended capability: retrieve a public video's transcript, summarize its substance, and return the source link, source type, key points, and timestamps where supported. A transcript is not evidence that the model watched the images or heard the audio.
 
 Prefer an already approved, scoped transcript tool such as `summarize_youtube` **if the target runtime actually exposes it**. Do not assume that Samantha's tool is bundled with every OpenClaw install. A skill supplies instructions; it does not supply a missing retrieval backend or grant tools.

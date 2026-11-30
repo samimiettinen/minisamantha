@@ -1,0 +1,20 @@
+{
+  "id": "minisamantha-youtube-reader",
+  "name": "YouTube caption reader",
+  "description": "Public YouTube metadata and captions with a scoped yt-dlp reader",
+  "contracts": {
+    "tools": [
+      "summarize_youtube"
+    ]
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  },
+  "skills": [
+    "./skills"
+  ]
+}
