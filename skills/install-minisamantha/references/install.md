@@ -18,6 +18,20 @@ Before organisational/customer-data use, follow the [deployment review](deployme
 6. Optional remote administration: use the official [Tailscale macOS installation guide](https://tailscale.com/docs/install/mac), restrict the tailnet to operator devices, and use SSH keys with the intended administrator account. Keep gateway ports off the public internet. Test a second remote connection before disabling password login. Do not enable Tailscale Funnel or router port forwarding.
 7. Plan the three-level kill switch in [section 7](#kill-switch-three-levels) before the first channel is linked: stop this gateway, cut its network, cut its power. Record how to stop only this gateway. The agent must not control its own sole emergency stop.
 
+### Keep an always-on Mac mini reachable while the display sleeps
+
+On a Mac mini that should accept messages around the clock, the administrator records the current AC Power settings, disables automatic system sleep on mains power, and reads the settings back:
+
+```sh
+pmset -g custom
+sudo pmset -c sleep 0
+pmset -g custom
+```
+
+In the AC Power section, verify `sleep 0`. Keep the owner's chosen `displaysleep` timeout and screen lock. To undo the change, use the same command with the previous system sleep value in minutes. This setting covers idle sleep. Test power-loss recovery and FileVault unlocking separately.
+
+After channel admission, leave the Mini idle past its previous sleep interval with the display off and send a fresh WhatsApp message from the owner phone. Record the reply time. If it is missed, compare the message timestamp with sleep and wake events in `pmset -g log` before connecting by SSH, since incoming network traffic can wake the Mac. Then inspect the named gateway and channel status. A successful request after waking the Mac proves only that it is reachable while awake.
+
 ## 2. Pin and inspect OpenClaw
 
 Security installation baseline checked on 2026-10-22: `2026.10.6`, the published stable release requiring patched Node 24.22.1+ or 26.12.1+. A disposable scaffold was validated with the actual 2026.10.6 CLI on Node 24.22.1; this does not test a running deployment. Recheck the latest stable release, advisories, official-plugin packaging, and Node requirements before approving an exact version. Validate the generated config and complete acceptance tests on the selected release before activation.

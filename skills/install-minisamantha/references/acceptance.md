@@ -112,3 +112,7 @@ Do not describe the installation as complete if live routing, model, isolation, 
 Before describing a deployment as reviewed for broader use, have a reviewer other than its implementer walk through a fresh disposable setup and record their role, date, exact commit/build, findings and residual risks. At minimum test: an existing personal profile on the same Mac; a wrong CLI/gateway target; an unexpected bot account; a denied sender and unknown group; quote-only activation; a forged approval; unavailable Docker; unavailable model/auth; and a network cutoff with alternate uplinks. Every failure must stop or preserve restrictions, not widen permissions.
 
 A second AI's desk review can find ambiguities, but it is not an external human audit or evidence of live enforcement. If no independent live review took place, record `NOT RUN`. Keep review records synthetic/redacted and private where needed; do not import reviewers' chat transcripts into this kit.
+
+### Always-on Mac mini after channel admission
+
+Record the AC Power system sleep setting and the display timeout. With the display asleep and the Mini idle beyond its previous sleep interval, send an owner DM before any SSH probe. Record message and reply times and confirm the gateway remained available. Mark this test pending until the phone receives the reply.
