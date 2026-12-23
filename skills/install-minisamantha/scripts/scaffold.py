@@ -2,6 +2,7 @@
 """Create a NEW, disabled MiniSamantha profile. No subprocesses or network I/O."""
 
 import argparse
+import getpass
 import json
 import os
 from pathlib import Path
@@ -24,8 +25,8 @@ def validate_groups(groups):
             raise ValueError("Invalid group slug")
         if not isinstance(jid, str) or not re.fullmatch(r"[0-9]{5,30}(?:-[0-9]{5,30})?@g\.us", jid):
             raise ValueError("Use an exact verified WhatsApp group JID")
-        if tier not in ("T2", "T3", "T4", "T5"):
-            raise ValueError("Groups may not be T1; expected T2 through T5")
+        if tier not in ("T2", "T2A", "T3", "T4", "T5"):
+            raise ValueError("Groups may not be T1; expected T2, T2A, T3, T4 or T5")
         if slug in slugs or jid in jids:
             raise ValueError("Duplicate group identity")
         slugs.add(slug)
@@ -37,9 +38,9 @@ def build_config(root, owner, groups, port=19789):
     root = Path(root)
     if not root.is_absolute():
         raise ValueError("Profile path must be absolute")
-    if not re.fullmatch(r"\+[1-9][0-9]{7,14}", owner):
+    if not isinstance(owner, str) or not re.fullmatch(r"\+[1-9][0-9]{7,14}", owner):
         raise ValueError("Owner must be an exact E.164 number, not a wildcard")
-    if not 1024 <= port <= 65535:
+    if type(port) is not int or not 1024 <= port <= 65535:
         raise ValueError("Use an unprivileged TCP port")
     validate_groups(groups)
     sandbox = {
@@ -58,7 +59,7 @@ def build_config(root, owner, groups, port=19789):
             "utilityModel": MODEL,
             "skills": [],
             "sandbox": {"workspaceAccess": "ro" if private else "none"},
-            "groupChat": {"mentionPatterns": ["@MiniSamantha\\b"]},
+            "groupChat": {"mentionPatterns": []},
             "tools": {"allow": ["read"]} if private else {"deny": ["*"]},
         }
 
@@ -69,14 +70,16 @@ def build_config(root, owner, groups, port=19789):
         "peer": {"kind": "direct", "id": owner}}}]
     admitted = {}
     for group in groups:
-        if group["tier"] not in ("T2", "T3"):
+        if group["tier"] not in ("T2", "T2A", "T3"):
             continue
         agent_id = "group-" + group["slug"]
         entries[agent_id] = agent(agent_id)
+        rule = "Explicit human tag required; never owner/private powers."
+        if group["tier"] == "T2A":
+            rule += " Peer continuation is off until a trusted host gate is commissioned."
         admitted[group["jid"]] = {
             "requireMention": True,
-            "systemPrompt": f"MiniSamantha {group['tier']}. This room only. "
-                            "Explicit human tag required; never owner/private powers.",
+            "systemPrompt": f"MiniSamantha {group['tier']}. This room only. {rule}",
         }
         bindings.append({"agentId": agent_id, "match": {
             "channel": "whatsapp", "accountId": "default",
@@ -128,7 +131,11 @@ def private_write(path, content):
 
 
 def scaffold(output, owner, groups, port=19789):
+    if os.name != "posix":
+        raise ValueError("Use Linux, macOS or a Linux filesystem in WSL2")
     output = Path(output).expanduser()
+    if str(output).startswith("/mnt/") and "microsoft" in os.uname().release.lower():
+        raise ValueError("Choose the Linux home directory in WSL2")
     if not output.is_absolute() or output.is_symlink() or output.exists():
         raise ValueError("Choose a new absolute profile directory; existing paths are refused")
     if not output.parent.is_dir() or output.parent.resolve() != output.parent:
@@ -145,16 +152,19 @@ def scaffold(output, owner, groups, port=19789):
         private_write(output / "secrets" / "gateway-token", secrets.token_urlsafe(48) + "\n")
         private_write(output / "openclaw.json", json.dumps(config, indent=2) + "\n")
         private_write(output / "groups.local.json", json.dumps(groups, indent=2) + "\n")
+        t2a = {"group-" + g["slug"] for g in groups if g["tier"] == "T2A"}
         for agent_id in config["agents"]["entries"]:
             workspace = output / "workspaces" / agent_id
             rules = owner_rules if agent_id == "owner" else group_rules
+            if agent_id in t2a:
+                rules += "\n" + (ASSETS / "T2A.md").read_text(encoding="utf-8")
             if agent_id == "unbound":
                 rules = "# Unbound safety placeholder\nNever answer channel messages. Return NO_REPLY. No tools or memory.\n"
             private_write(workspace / "AGENTS.md", rules)
             private_write(workspace / "SOUL.md", soul)
         owner_ws = output / "workspaces" / "owner"
         private_write(owner_ws / "USER.md", "# Owner preferences\nAdd only owner-approved, non-sensitive preferences.\n")
-        private_write(owner_ws / "MEMORY.md", "# Approved memory index\nNo memories imported. Link approved records here.\n")
+        private_write(owner_ws / "MEMORY.md", (ASSETS / "MEMORY.md").read_text(encoding="utf-8"))
         for folder in ("memory", "sources", "wiki", "graph", "records", "drafts"):
             (owner_ws / folder).mkdir(mode=0o700)
         # Owner-only job descriptions. Group agents cannot read files.
@@ -168,15 +178,18 @@ def scaffold(output, owner, groups, port=19789):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, help="NEW absolute profile path, normally ~/.openclaw-minisamantha")
-    parser.add_argument("--owner", required=True, help="Verified owner's E.164 number")
+    parser.add_argument("--owner", help="Synthetic tests only. Omit to use a private terminal prompt.")
     parser.add_argument("--groups", type=Path, help="Local JSON registry; omitted means no groups")
     parser.add_argument("--port", type=int, default=19789)
     args = parser.parse_args()
     try:
         groups = json.loads(args.groups.read_text()) if args.groups else []
-        path = scaffold(args.output, args.owner, groups, args.port)
-    except (ValueError, OSError) as error:
-        parser.exit(2, f"Refused: {error}\n")
+        if args.owner is None and not os.isatty(0):
+            parser.exit(2, "Use a private terminal for the owner prompt.\n")
+        owner = args.owner if args.owner is not None else getpass.getpass("Owner number in E.164 format (hidden): ")
+        path = scaffold(args.output, owner, groups, args.port)
+    except (ValueError, OSError, EOFError):
+        parser.exit(2, "Refused. Check the new path, owner, local registry and permissions privately.\n")
     print(f"Created protected profile at {path}. Channels DISABLED. Nothing installed or started.")
     print("The gateway token is in a separate protected secrets file; config contains a file reference.")
     print("Keep the entire profile private, including backups. No credential value was printed.")

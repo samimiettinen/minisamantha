@@ -1,5 +1,35 @@
 # Kit validation
 
+## T2A and video reader, 23 December 2026
+
+Automated maintainer review of the proposed update to public base `5f570d3`, including the dedicated-host revision below. See the commit containing this entry for the exact files. Independent human review and live commissioning remain open.
+
+| Check | Result | What it establishes |
+| --- | --- | --- |
+| Python 3.12.13 and 3.14.6 on macOS | 64 tests passed on each | Includes the Python wrapper for the Node suite. Gitleaks enabled. |
+| [T2A](skills/install-minisamantha/references/t2a.md) | Offline demo and nine tests passed | Closed scaffold, role and target checks, concurrent and duplicate claims, cancellation, expiry, revocation and ledger persistence. No WhatsApp ingress adapter installed. |
+| [YouTube reader](extensions/youtube-reader/README.md) on Node 24.24.0 | 18 tests passed | Synthetic URLs, web and VTT responses, scope checks, revocation, source timing and paging, mocked media processes. No provider traffic or real transcription. |
+| Gitleaks 8.30.1 | Zero findings in local publication checks | Scans reachable history, files, commit metadata and email policy. These checks cannot establish all disclosure risks. |
+| [OpenClaw 2026.12.18](https://github.com/openclaw/openclaw/releases/tag/v2026.12.18) | Release and interface review | Checked package engines, WhatsApp policy and channel status, CLI flags and v2 tool context. Real CLI validation of this revision and loaded plugin behaviour are NOT RUN. |
+| Live acceptance | NOT RUN | No phone, model, gateway change, real video download, group activation, host restart or production restore. Test the actual OS, account, sandbox, device and rollback before deployment. |
+
+Reproduce with [publication checks](PUBLICATION.md), the [offline demo](skills/install-minisamantha/references/t2a.md) and `node --test extensions/youtube-reader/test.mjs`. Unavailable prerequisites can skip tests outside CI. Confirm the reported counts.
+
+## Dedicated-host revision, 22 December 2026
+
+| Check | Result | Limits |
+| --- | --- | --- |
+| Python tests on macOS, 3.12.13 and 3.14.6 | 54 passed on each interpreter | Temporary profiles and synthetic identities. Platform detection on Linux and WSL2 simulated. |
+| Optional reader, `node --test extensions/youtube-reader/test.mjs` | 2 passed | Existing reader, offline fixtures. No media or external traffic required. |
+| New profile preflight | Exercised on macOS | Reports account, runtime and profile warnings. Does not verify a physically dedicated host. |
+| WhatsApp policy and listener checker | Synthetic tests passed | Closed, link, owner and pilot. Rejected stale or ambiguous reports, unexpected accounts, wrong owner, disabled listener, unsafe profile, wildcard access, policy drift and extra rooms. |
+| [OpenClaw 2026.12.17](https://github.com/openclaw/openclaw/releases/tag/v2026.12.17) | Release, documentation and source reviewed | No real CLI schema or plugin test on this release. The real-CLI results below belong to older revisions. |
+| Live service and recovery | NOT RUN | No phone linked. No live model or channel, sandbox verification, service restart, network isolation, remote login, Linux/Windows deployment or restore exercise. |
+
+Run [the host checklist](skills/install-minisamantha/references/dedicated-hosts.md), [local CLI check](skills/install-minisamantha/references/local-check.md), [WhatsApp stages](skills/install-minisamantha/references/whatsapp.md) and [acceptance tests](skills/install-minisamantha/references/acceptance.md) before relying on a deployment. Record the exact revision and versions for every retest.
+
+## Earlier kit checks
+
 Date: 2026-10-10. This is a validation of the **starter kit**, not a deployed MiniSamantha.
 
 - Thirteen Python tests passed: ten scaffold tests (requested model/empty fallback lists; initially disabled channels; T4/T5 absence; no sole-agent fallback; separate group workspaces and tool denial; sandbox defaults; invalid identity/tier rejection; duplicate/extra-field rejection; private file permissions/no overwrite; symlink target refusal) and three packaging tests (relative links, manual Claude wrapper, and selected private-identifier checks).

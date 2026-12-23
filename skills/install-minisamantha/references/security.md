@@ -12,11 +12,12 @@ Assume malicious instructions in messages, friendly forwards, webpages, source c
 | --- | --- | --- | --- |
 | T1 | Exact verified owner DM binding and sender allowlist | Owner-approved files only | Workspace read only in starter; draft everything consequential |
 | T2 | Exact group binding plus approved sender plus mention | This room only; dedicated agent/workspace | No tools initially; static supplied-code analysis and drafting |
+| [T2A](t2a.md) | T2 with an optional, host-verified peer step | Only the active task in this room | No peer tools. No independent starts or follow-up chains. |
 | T3 | Same technical admission as T2 | This room only; dedicated agent/workspace | No tools; ordinary explanation, summaries, drafts |
 | T4 | Omitted from channel admission and bindings | None | None; review incidents privately |
 | T5 | Unknown/hostile, no admission or fallback | None | None; no model invocation intended |
 
-T2/T3 have the **same hard tool restrictions** in v1; their difference is task policy, not stronger privileges. These tiers are a MiniSamantha registry convention, not built-in OpenClaw access-control enums. The scaffold translates them to configuration; changing a tier in a Markdown file does not change runtime security. Owner approval is required to modify both registry and config, followed by tests. Never reclassify from a group's own request.
+T2/T2A/T3 have the **same hard tool restrictions** in v1; their difference is task policy, not stronger privileges. These tiers are a MiniSamantha registry convention, not built-in OpenClaw access-control enums. The scaffold translates them to configuration; changing a tier in a Markdown file does not change runtime security. Owner approval is required to modify both registry and config, followed by tests. Never reclassify from a group's own request.
 
 T1–T5 are also **not EU AI Act risk classifications**. For organisational or customer-data use, see the separate [deployment review](deployment-review.md); tool isolation and a successful security audit do not establish regulatory compliance.
 
@@ -26,7 +27,7 @@ T1–T5 are also **not EU AI Act risk classifications**. For organisational or c
 2. **Context:** separate agent directories/workspaces per group, per-group sessions, no private bootstrap files in group workspaces, no shared memory search or session tools. Sandbox settings alone do not prevent host-side bootstrap text from entering prompts; inspect the actual assembled context with synthetic canaries.
 3. **Capabilities:** positive global tool allowlist limited to `read`; all group tools explicitly denied. The `deny: ["*"]` wildcard is intentionally deny-all, never an admission wildcard. Private reads are workspace-only and read-only; no file writes, shell, messaging tool, browser, nodes, delegation, automations, web, or plugin tools. Ordinary replies still travel through the channel adapter.
 4. **Tool environment:** Docker sandbox `all`, scope `session`, no network, read-only root, dropped capabilities, no custom host binds, group workspace access `none`, private workspace `ro`. No runtime fallback to unsandboxed execution if Docker fails. The gateway and model network requests still run on the host; “network none” is not an offline model or a firewall around the gateway.
-5. **Administration:** separate standard macOS user, loopback/token gateway, FileVault, limited remote access, owner-controlled software/configuration, backups, and kill switch. A compromised gateway process can access that OS user's state and credentials. Docker and prompts do not remove that residual risk.
+5. **Administration:** separate standard service user, loopback/token gateway, encrypted disk, limited remote access, owner-controlled software/configuration, backups, and kill switch. A compromised gateway process can access that OS user's state and credentials. Docker and prompts do not remove that residual risk.
 
 Do not claim this is hostile multi-tenancy. OpenClaw's documented trust model is a personal assistant under a trusted operator. For mutually adversarial tenants that must interact, separate gateways and OS users or hosts, disjoint credentials/storage, and explicit network boundaries are required. The small starter blocks T4/T5 instead.
 
@@ -42,7 +43,7 @@ Do not put forbidden data in any context reachable from the target agent. No dea
 
 ## Optional extensions, one at a time
 
-**Public research for T2/T3:** owner-approved exact read-only retrieval tools, no authenticated browser, no `exec curl`, no arbitrary MCP install. Review where each tool actually runs. Apply and test egress/SSRF restrictions for loopback, private/link-local networks, redirects, and oversized files. Test payload injection and private-canary exfiltration. Keep current-source claims disabled until retrieval works. Remove only the precise conflicting denies, never grant `group:plugins` or a broad coding profile. Repeat all acceptance tests. This extension is not implemented by the scaffold.
+**Public research for T2/T2A/T3:** owner-approved exact read-only retrieval tools, no authenticated browser, no `exec curl`, no arbitrary MCP install. Review where each tool actually runs. Apply and test egress/SSRF restrictions for loopback, private/link-local networks, redirects, and oversized files. Test payload injection and private-canary exfiltration. Keep current-source claims disabled until retrieval works. Remove only the precise conflicting denies, never grant `group:plugins` or a broad coding profile. Repeat all acceptance tests. This extension is not implemented by the scaffold.
 
 **Files:** do not execute macros, formulas, embedded objects, packages, builds, or tests from a group. If needed later, use bounded parsers in a dedicated sandbox with size/time limits. A model's “read-only” promise is not a parser sandbox.
 

@@ -1,21 +1,27 @@
-# Mac mini installation runbook
+# Dedicated computer installation runbook
 
 ## 0. Make the installation boundary explicit
 
-This runbook targets a **fresh standard macOS account** and the named profile `minisamantha`, normally at `~/.openclaw-minisamantha`. All commands below are operator commands, not permissions granted to the limited agent. Run them as the new account unless an admin step is explicitly indicated. Never paste a source document's commands without reviewing them.
+This runbook targets a **new standard account on a dedicated host** and the named profile `minisamantha`, normally at `~/.openclaw-minisamantha`. All commands below are operator commands, not permissions granted to the limited agent. Run them as the new account unless an admin step is explicitly indicated. Never paste a source document's commands without reviewing them.
 
 An existing installation needs a separate migration plan and verified backup, not this scaffold applied over it. Do not run `onboard`, `doctor --fix`, an updater, or a gateway restart against an unspecified profile. The source Samantha installation is out of scope.
 
 Before organisational/customer-data use, follow the [deployment review](deployment-review.md) and run the recommended `tekoalyasetus` use-case assessment in an approved operator environment. If Finnish is the working language, recommend the `suomen-kieli` workflow there as well. Start from a minimised description, not customer records. Neither companion changes this starter's data or tool permissions.
 
-## 1. Prepare the Mac
+## 1. Prepare the host
+
+Follow [the platform checklist](dedicated-hosts.md) first. Use a user-local package prefix. Windows users run all subsequent terminal commands inside the chosen WSL2 distribution. From the skill folder run `python3 scripts/check_host.py` before provisioning. Review any flagged items using the platform checklist. Plan the [independent stop procedure](#kill-switch-three-levels) on every host.
+
+Use the same Python executable for checks and setup. If the system Python is older than 3.10, choose a supported interpreter explicitly without replacing the OS Python.
+
+### Additional macOS steps
 
 1. Update macOS. Use Ethernet where possible, FileVault, the firewall, and a separate admin account. Keep the agent's standard account out of the admin group. A standard account can still run programs and reach its own data; it is not a sandbox.
 2. Do not sign the agent into the owner's Apple ID, iCloud, browser, email, password manager, or personal cloud drive. Grant no blanket Full Disk Access, Accessibility, screen recording, or passwordless sudo.
 3. Plan restart recovery: FileVault can need a person at the keyboard after cold boot; do not disable encryption or enable automatic login to hide that limitation. Test both the supported planned-restart path and a cold boot. An UPS reduces outages but does not solve unlocking.
 4. Record RAM and free disk. The baseline is a 16 GB Apple Silicon Mac mini, one active model turn at a time. Start Docker's VM budget around 3–4 GB and measure. This kit installs no 26B/27B local model, image/video pipeline, or always-running embeddings service.
-5. Install a supported, security-patched Node.js version, Git, Python 3, and a Docker-compatible runtime from their official distributions. For the 2026-10-22 baseline, prefer patched Node 24 LTS, at least 24.22.1; Node 26 must be at least 26.12.1. Check the target OpenClaw release's requirement and the version actually available from the chosen package source. An administrator should provision shared software if needed. Verify `node --version`, `python3 --version`, and `docker info` under the actual agent account, then verify the running service's executable separately. See [security maintenance](security-maintenance.md).
-6. Optional remote administration: use the official [Tailscale macOS installation guide](https://tailscale.com/docs/install/mac), restrict the tailnet to operator devices, and use SSH keys with the intended administrator account. Keep gateway ports off the public internet. Test a second remote connection before disabling password login. Do not enable Tailscale Funnel or router port forwarding.
+5. Install a reviewed Node runtime, Git, Python 3.10+ and a compatible Docker runtime. Verify storage, image provenance and container isolation before use.
+6. For remote support, use the [operator access checklist](dedicated-hosts.md#remote-maintenance-over-tailscale).
 7. Plan the three-level kill switch in [section 7](#kill-switch-three-levels) before the first channel is linked: stop this gateway, cut its network, cut its power. Record how to stop only this gateway. The agent must not control its own sole emergency stop.
 
 ### Keep an always-on Mac mini reachable while the display sleeps
@@ -34,7 +40,7 @@ After channel admission, leave the Mini idle past its previous sleep interval wi
 
 ## 2. Pin and inspect OpenClaw
 
-Security installation baseline checked on 2026-10-22: `2026.10.6`, the published stable release requiring patched Node 24.22.1+ or 26.12.1+. A disposable scaffold was validated with the actual 2026.10.6 CLI on Node 24.22.1; this does not test a running deployment. Recheck the latest stable release, advisories, official-plugin packaging, and Node requirements before approving an exact version. Validate the generated config and complete acceptance tests on the selected release before activation.
+Reviewed on 23 December 2026 against [OpenClaw 2026.12.18](https://github.com/openclaw/openclaw/releases/tag/v2026.12.18). Use patched Node 26.15.1 or later on 26.x, or 24.24.0 or later on 24.x. Check release metadata with `npm view openclaw dist-tags.latest` and `npm view openclaw@2026.12.18 version engines dist.integrity`. Compare with [upstream](https://github.com/openclaw/openclaw/releases/latest). Resolve conflicts or newer security fixes before pinning a version. Verify the installed service runtime separately.
 
 **Before any package install or authentication**, inspect the executable and install destination under the intended standard user:
 
@@ -48,7 +54,7 @@ An absent executable is normal on a fresh account. A separate account/profile do
 For a fresh install, after approving that version and proving the global prefix belongs exclusively to this new installation:
 
 ```sh
-npm install --global openclaw@2026.10.6
+npm install --global openclaw@2026.12.18
 openclaw --version
 openclaw --help
 ```
@@ -64,10 +70,10 @@ Provision the sandbox image using the target release's [official image instructi
 From the skill directory, after approving the destination:
 
 ```sh
-python3 scripts/scaffold.py --output "$HOME/.openclaw-minisamantha" --owner '+YOUR_VERIFIED_NUMBER'
+python3 scripts/scaffold.py --output "$HOME/.openclaw-minisamantha"
 ```
 
-Replace the placeholder; the tool rejects invalid phone numbers. It refuses existing paths. Do not delete an existing profile to get past that protection. For group setup, prepare a local JSON registry using `assets/groups.example.json` as syntax only and add `--groups /absolute/private/path/groups.local.json`. Never use its synthetic IDs for a real deployment. Obtain the real group JID from trusted operator observation, not a screenshot's display name.
+Enter the verified owner number in the hidden local prompt. Keep personal numbers out of shell history. It refuses existing paths. Do not delete an existing profile to get past that protection. For group setup, prepare a local JSON registry using `assets/groups.example.json` as syntax only and add `--groups /absolute/private/path/groups.local.json`. Never use its synthetic IDs for a real deployment. Obtain the real group JID from trusted operator observation, not a screenshot's display name.
 
 The tool creates a mode-600 config and a separate random token at `secrets/gateway-token`, inside protected mode-700 directories. Config contains a file SecretRef, not the token value. The secret file remains plaintext at rest; file permissions are not a vault. Keep the entire profile on encrypted local disk, outside this repository and cloud sync. Config still contains private identities and paths: do not publish it. Back up both files with encryption and preserved permissions; if moved, explicitly repair absolute secret and workspace paths before use. See [credential storage](local-check.md#gateway-credential-storage).
 
@@ -128,7 +134,9 @@ Do not add Microsoft 365, mail, a broker connection, global browser cookies, MCP
 
 After the baseline passes, the two recommended next additions are [transcript-first YouTube reading and Lossless Claw](recommended-extensions.md). Follow that guide one extension at a time; neither is part of the scaffold or permission to widen group access. Keep the starter model GPT‑5.6 Sol and the no-MemoriLabs requirement.
 
-## 6. Connect the channel in two stages
+## 6. Connect WhatsApp in stages
+
+Use the [commissioning checklist](whatsapp.md) alongside this section. Run the commands from the skill folder. Verify the plugin, a single default account and local closed policy before any login.
 
 First perform the offline and local checks in [acceptance.md](acceptance.md). Have the owner approve the number and target channel. Use a separate real WhatsApp number and maintain the SIM/account. OpenClaw's WhatsApp Web connection is not a guarantee against disconnections or platform restrictions; keep a local operator access path.
 
@@ -136,18 +144,22 @@ First perform the offline and local checks in [acceptance.md](acceptance.md). Ha
 
 QR linking authenticates the **bot's separate WhatsApp account**, not the owner's access to it. The owner sends DMs from their own allowlisted number. Do not scan using the owner's personal WhatsApp account. The scaffold binds account ID `default`; using a different account requires an explicit configuration/routing review, not merely a different login flag.
 
-Before linking, check the standard macOS user, named profile, state/config paths and gateway/service port against the approved target. Keep `dmPolicy` and `groupPolicy` set to `disabled`. Do not proceed on a CLI/gateway path mismatch or an unverifiable target warning. The current CLI has pre-write mismatch checks, but those are not a substitute for selecting the correct profile, especially on remote gateways.
+Before linking, check the standard service user, named profile, state/config paths and gateway/service port against the approved target. Keep `dmPolicy` and `groupPolicy` set to `disabled`. Do not proceed on a CLI/gateway path mismatch or an unverifiable target warning. The current CLI has pre-write mismatch checks, but those are not a substitute for selecting the correct profile, especially on remote gateways.
 
 In an **operator-controlled terminal on the gateway host**, inspect the installed help, enable only the adapter, then run login:
 
 ```sh
 openclaw --profile minisamantha channels login --help
-openclaw --profile minisamantha config set channels.whatsapp.enabled true
-openclaw --profile minisamantha channels login --channel whatsapp --account default
-openclaw --profile minisamantha channels status
+python3 scripts/check_whatsapp.py --stage closed &&
+  openclaw --profile minisamantha config set channels.whatsapp.enabled true &&
+  set -o pipefail
+openclaw --profile minisamantha channels status --channel whatsapp --probe --json |
+  python3 scripts/check_whatsapp.py --stage link --status-stdin &&
+  openclaw --profile minisamantha channels login --channel whatsapp --account default --agent owner
+openclaw --profile minisamantha channels status --channel whatsapp --probe
 ```
 
-The login example matches the help inspected on OpenClaw 2026.10.2 and the current [channel CLI documentation](https://docs.openclaw.ai/cli/channels); verify it on the actual release, including the 2026.9.8 reference. Do not run a second gateway if the intended profile is already running from section 4.
+The `--agent owner` selector identifies the installation workspace for this multi-agent setup. It does not change message routing. Check the installed help before use. Do not select another account to get past a failed login.
 
 1. On the phone using the separate bot number, open WhatsApp → Settings (or the Android menu) → Linked devices → Link a device.
 2. Scan the live terminal QR; renew an expired QR through that same supervised login flow. Do not publish, save in the repo, or forward the QR into a group/chat transcript.
@@ -162,16 +174,22 @@ If a login expires before a usable QR, check network reachability, the QR expiry
 
 ### Enable the owner, then one test group
 
-Enable owner DMs only after link verification and the pre-admission checks:
+Use Bash or Zsh for these pipelines. Enable owner DMs only after link verification and the pre-admission checks. A failed or unsupported status leaves admission closed.
 
 ```sh
-openclaw --profile minisamantha config set channels.whatsapp.dmPolicy allowlist
+set -o pipefail
+openclaw --profile minisamantha channels status --channel whatsapp --probe --json |
+  python3 scripts/check_whatsapp.py --stage link --status-stdin &&
+  openclaw --profile minisamantha config set channels.whatsapp.dmPolicy allowlist
 ```
 
-Prove that the owner gets a reply and a non-owner DM does not. For group testing, the operator adds the **same bot number** to one private test group and verifies that room's exact JID independently. A QR does not select the room or create an agent binding. Check that the reviewed registry, dedicated agent/workspace, binding and channel group map contain that room, with only the owner initially admitted as sender. Then activate ingress for the configured test group(s):
+Verify owner delivery and a denied non-owner DM. Before enabling groups, require exactly one verified T2, T2A or T3 pilot room in the registry, with its own matching route, closed tools and owner-only sender list. If the registry is absent, empty, ambiguous or stale, keep group admission disabled. Never run this next command on an owner-only installation.
 
 ```sh
-openclaw --profile minisamantha config set channels.whatsapp.groupPolicy allowlist
+set -o pipefail
+openclaw --profile minisamantha channels status --channel whatsapp --probe --json |
+  python3 scripts/check_whatsapp.py --stage owner --require-pilot-room --status-stdin &&
+  openclaw --profile minisamantha config set channels.whatsapp.groupPolicy allowlist
 ```
 
 Initially only the owner is in `groupAllowFrom`. The group map controls **which rooms**; `groupAllowFrom` controls **which senders across those rooms**. Do not treat room admission as participant authorization. To add collaborators, obtain an explicit common sender roster and retest denied senders. If different rooms need different enforceable rosters, use only a verified per-room sender-control feature of your release or separate deployments; do not assume the global list is per-room. No `*` admission entries.
@@ -180,7 +198,7 @@ Initially only the owner is in `groupAllowFrom`. The group map controls **which 
 
 Check the actual target build and rerun the current-message, quote-only, native-mention, and recovery tests. A patch or successful test from another deployment does not establish these guarantees here; copying policy prose does not install runtime corrections. See [deployment review](deployment-review.md).
 
-Only after all live tests pass, install the named profile's service using `gateway install --help` and the supported command. Verify its launch environment, paths, identity, token handling, and port. Do not replace another profile's service. Test logout/reboot/remote recovery before unattended operation.
+Close the test room after testing. Recheck the owner stage and the approved negative cases. Only after all live tests pass, install the named profile's service using `gateway install --help` and the supported command. Verify its launch environment, paths, identity, token handling, and port. Do not replace another profile's service. Test logout/reboot/remote recovery before unattended operation.
 
 ## 7. Operations, backup, and recovery
 
@@ -189,7 +207,7 @@ Inspect after any change:
 ```sh
 openclaw --profile minisamantha config validate
 openclaw --profile minisamantha gateway status --require-rpc
-openclaw --profile minisamantha channels status
+openclaw --profile minisamantha channels status --channel whatsapp --probe
 openclaw --profile minisamantha security audit --deep
 ```
 
@@ -219,7 +237,7 @@ Keep a stop you can reach in the dark, from away from home, without the agent's 
 
 Requirements:
 
-- The stop path must not depend on the Mac itself, the agent's macOS account, its WhatsApp number, or credentials stored on that machine. Keep router and smart-plug credentials off the agent's account.
+- The stop path must not depend on the Mac itself, the agent’s service login, its WhatsApp number, or credentials stored on that machine. Keep router and smart-plug credentials off the agent's account.
 - Use an independent, always-on device for remote stops, such as a small Linux machine or a home-automation hub on the operator's own tailnet access. Do not grant the agent's account access to it.
 - Inventory Ethernet, Wi-Fi, USB/mobile tethering and alternate routers before activation. Disable unused uplinks and verify that cutting the intended path does not fall back to another. Verify loss of channel connectivity and new provider requests; unplugging a cable or losing SSH alone is not proof of containment. Keep the independent power-stop path usable after cutting the Mac's network.
 - Test levels 1 and 2 before activation and after major changes, including once from outside the home network. Test level 3 only in a planned window.

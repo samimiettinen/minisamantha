@@ -1,11 +1,16 @@
 import { definePluginEntry } from 'openclaw/plugin-sdk/plugin-entry';
+import { pluginId } from './access.mjs';
 import { createTool } from './youtube.mjs';
 
 export default definePluginEntry({
-  id:'minisamantha-youtube-reader', name:'YouTube caption reader',
-  description:'Public YouTube metadata and caption reader; scoped yt-dlp without generic shell approval changes.',
+  id: pluginId,
+  name: 'YouTube caption reader',
+  description:
+    'Read public captions in approved conversations. Optional local speech fallback for the owner.',
   register(api) {
-    api.registerTool({contextVersion:2, create:ctx => createTool(ctx)},
-      {name:'summarize_youtube', optional:true});
+    api.registerTool(
+      { contextVersion: 2, create: (ctx) => createTool(ctx) },
+      { name: 'summarize_youtube', optional: true },
+    );
   },
 });

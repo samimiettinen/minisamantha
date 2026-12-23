@@ -34,7 +34,7 @@ def clean_report(kind):
 
 
 class LocalCheckTests(unittest.TestCase):
-    def run_check(self, node="v24.22.1\n", version="OpenClaw 2026.10.6 (fe06181)\n",
+    def run_check(self, node="v24.24.0\n", version="OpenClaw 2026.12.18 (abc1234)\n",
                   override=None, inspect=None):
         calls, roots = [], []
 
@@ -61,7 +61,7 @@ class LocalCheckTests(unittest.TestCase):
     def test_success_keeps_live_boundaries_not_run(self):
         report, calls = self.run_check()
         self.assertEqual(report["result"], "PASS")
-        self.assertEqual(report["versions"], {"node": "24.22.1", "openclaw": "2026.10.6"})
+        self.assertEqual(report["versions"], {"node": "24.24.0", "openclaw": "2026.12.18"})
         self.assertEqual(len(calls), 6)
         self.assertEqual([c["check"] for c in report["checks"] if c["status"] == "NOT RUN"],
                          list(checker.NOT_RUN))
@@ -69,15 +69,15 @@ class LocalCheckTests(unittest.TestCase):
         self.assertNotIn("--fix", sum(calls, []))
 
     def test_unpatched_or_unsupported_node_stops_before_openclaw(self):
-        for version in ("v24.22.0", "v26.12.0", "v22.23.4", "v25.0.0", "v26.12.1-rc.1", "unknown"):
+        for version in ("v24.23.9", "v26.15.0", "v24.22.1", "v22.23.4", "v25.0.0", "v26.15.1-rc.1", "unknown"):
             with self.subTest(version=version):
                 report, calls = self.run_check(node=version)
                 self.assertEqual(report["result"], "FAIL")
                 self.assertEqual(len(calls), 1)
-        self.assertEqual(self.run_check(node="v26.12.1")[0]["result"], "PASS")
+        self.assertEqual(self.run_check(node="v26.15.1")[0]["result"], "PASS")
 
     def test_old_or_prerelease_openclaw_stops_before_checks(self):
-        for version in ("OpenClaw 2026.10.3", "OpenClaw 2026.10.6-beta.1", "unknown"):
+        for version in ("OpenClaw 2026.10.6", "OpenClaw 2026.12.17", "OpenClaw 2026.12.18-beta.1", "unknown"):
             with self.subTest(version=version):
                 report, calls = self.run_check(version=version)
                 self.assertEqual(report["result"], "FAIL")
@@ -96,13 +96,14 @@ class LocalCheckTests(unittest.TestCase):
                 for key in inherited:
                     if key != "OPENCLAW_CONFIG_PATH":
                         self.assertNotIn(key, env)
-                self.assertNotIn("HOME", env)
+                self.assertEqual(Path(env["HOME"]), root / "home")
                 self.assertNotIn("CODEX_HOME", env)
                 self.assertTrue(Path(env["OPENCLAW_CONFIG_PATH"]).is_relative_to(root))
                 self.assertTrue(Path(env["OPENCLAW_HOME"]).is_relative_to(root))
                 config = json.loads(Path(env["OPENCLAW_CONFIG_PATH"]).read_text())
                 self.assertFalse(config["channels"]["whatsapp"]["enabled"])
-                self.assertEqual(len(config["agents"]["entries"]), 4)
+                self.assertEqual(set(config["agents"]["entries"]),
+                                 {"owner", "unbound", "group-sample-t2", "group-sample-t2a", "group-sample-t3"})
 
             with mock.patch.dict(os.environ, inherited):
                 self.run_check(inspect=inspect)

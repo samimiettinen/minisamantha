@@ -22,8 +22,10 @@ The scaffold copies these into the owner workspace at `playbooks/` with private 
 | [challenge-memo](../assets/playbooks/challenge-memo.md) | Board or investment decision prep | One-page devil's advocate memo | Owner takes it into the meeting |
 | [newsletter-draft](../assets/playbooks/newsletter-draft.md) | Newsletter, article, or post from transcripts | Draft with source map and checklist | Owner edits and publishes |
 | [research-note](../assets/playbooks/research-note.md) | Short research note or market map | Answer-first note with sourced table | Owner decides where it goes |
+| [memory-review](../assets/playbooks/memory-review.md) | Change or retire a decision | Proposed index change with dated evidence | Owner approves and operator applies |
+| [skill-review](../assets/playbooks/skill-review.md) | Assess an unmet need | One bounded trial with denial and rollback checks | Operator evaluates locally |
 
-All four follow the same pattern: answer first, sources visible, gaps listed, nothing sent. She drafts; the owner presses.
+All six jobs produce drafts for the owner. See [memory and capability development](capabilities.md) for worked examples.
 
 To trigger a playbook, name it or describe the job: "Tee kysymyspatteri huomisen vieraan kanssa, alla hänen kirjansa johdanto." The agent reads the matching playbook and follows its output format.
 
@@ -37,7 +39,7 @@ Converting a playbook into an OpenClaw skill is a configuration change: the scaf
 
 ## Jobs in groups
 
-Group agents have no tools, so they cannot read playbooks. They can still do ordinary T2/T3 work from text in the room: answer tagged questions, summarise a discussion, draft a reply, or review pasted code.
+Group agents have no tools, so they cannot read playbooks. They can still do ordinary T2/T2A/T3 work from text in the room: answer tagged questions, summarise a discussion, draft a reply, or review pasted code.
 
 For a recurring group job, such as agreeing questions with a guest in a dedicated room, the operator can add a short job note to **that room's** `AGENTS.md`. Keep it under ten lines, describe the output format only, and rerun that room's isolation tests. Do not copy owner memory, playbooks with private context, or other rooms' material into it.
 

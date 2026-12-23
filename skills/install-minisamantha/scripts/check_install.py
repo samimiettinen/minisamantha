@@ -14,9 +14,10 @@ import tempfile
 
 from scaffold import scaffold
 
-POLICY_DATE = "2026-10-22"
+POLICY_DATE = "2026-12-23"
 GROUPS = [
     {"slug": "sample-t2", "jid": "111111111111111111@g.us", "tier": "T2"},
+    {"slug": "sample-t2a", "jid": "333333333333333333@g.us", "tier": "T2A"},
     {"slug": "sample-t3", "jid": "222222222222222222@g.us", "tier": "T3"},
 ]
 NOT_RUN = ("running_gateway_runtime", "model_authentication", "live_channel_and_mentions",
@@ -27,7 +28,7 @@ def isolated_environment(root, node):
     # Allow only these settings. Inherited credentials, NODE_OPTIONS, proxy URLs,
     # profile overrides and shell-env loading must not enter this synthetic run.
     env = {"PATH": str(Path(node).parent) + os.pathsep + os.defpath,
-           "OPENCLAW_HOME": str(root / "home"),
+           "HOME": str(root / "home"), "OPENCLAW_HOME": str(root / "home"),
            "OPENCLAW_STATE_DIR": str(root / "profile"),
            "OPENCLAW_CONFIG_PATH": str(root / "profile" / "openclaw.json"),
            "XDG_CONFIG_HOME": str(root / "xdg-config"),
@@ -124,8 +125,8 @@ def check_install(node, openclaw, scratch_dir=None, runner=run_command):
             result = runner([str(node), "--version"], env, root)
             match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)\s*", result.stdout)
             version = tuple(map(int, match.groups())) if match else ()
-            patched = (version and ((version[0] == 24 and version >= (24, 22, 1))
-                                    or (version[0] == 26 and version >= (26, 12, 1))))
+            patched = (version and ((version[0] == 24 and version >= (24, 24, 0))
+                                    or (version[0] == 26 and version >= (26, 15, 1))))
             checks.append({"check": "node_cli_baseline", "status": "PASS" if result.returncode == 0 and patched else "FAIL"})
             if version:
                 report["versions"]["node"] = ".".join(map(str, version))
@@ -133,7 +134,7 @@ def check_install(node, openclaw, scratch_dir=None, runner=run_command):
                 result = runner([str(node), str(openclaw), "--version"], env, root)
                 match = re.fullmatch(r"OpenClaw (\d{4})\.(\d+)\.(\d+)(?: \([a-f0-9]+\))?\s*", result.stdout)
                 version = tuple(map(int, match.groups())) if match else ()
-                checks.append({"check": "openclaw_cli_baseline", "status": "PASS" if result.returncode == 0 and version >= (2026, 10, 6) else "FAIL"})
+                checks.append({"check": "openclaw_cli_baseline", "status": "PASS" if result.returncode == 0 and version >= (2026, 12, 18) else "FAIL"})
                 if version:
                     report["versions"]["openclaw"] = ".".join(map(str, version))
             if checks[-1]["status"] == "PASS":
