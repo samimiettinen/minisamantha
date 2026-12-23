@@ -62,3 +62,13 @@ The real released CLI accepted the changed scaffold and resolved its token; nega
 - No live channel, model, Docker-isolation, restore, or Claude Code execution certification from static tests. Those belong to the operator's acceptance run.
 
 The skill-creation workflow influenced the packaging: a small operator workflow with separately loaded references, reusable assets, an explicit-invocation adapter, and an offline-tested scaffold. No safety claim depends on skill text alone.
+
+## Dedicated hosts and WhatsApp review, 23 December 2026
+
+- [OpenClaw stable release](https://github.com/openclaw/openclaw/releases/tag/v2026.12.18), [installation](https://docs.openclaw.ai/install) and [Windows guidance](https://docs.openclaw.ai/platforms/windows) underpin the dated version check. WSL2 is the path selected for this POSIX kit.
+- [WSL systemd](https://learn.microsoft.com/windows/wsl/systemd), [Tailscale SSH](https://tailscale.com/kb/1193/tailscale-ssh) and [remote gateway access](https://docs.openclaw.ai/gateway/remote) describe platform and transport boundaries.
+- [WhatsApp](https://docs.openclaw.ai/channels/whatsapp), [channels CLI](https://docs.openclaw.ai/cli/channels), [gateway status response](https://github.com/openclaw/openclaw/blob/v2026.12.18/src/gateway/server-methods/channels.ts) and [WhatsApp adapter](https://github.com/openclaw/openclaw/blob/v2026.12.18/extensions/whatsapp/src/channel.ts) inform the single-account checks. Newer status shapes require revalidation.
+- [Gateway security](https://docs.openclaw.ai/gateway/security) explains why one gateway represents a single trust boundary. The owner-only pilot and strict native-tag tests are project requirements.
+- The pinned [tool context](https://github.com/openclaw/openclaw/blob/v2026.12.18/src/plugins/tool-types.ts), [context construction](https://github.com/openclaw/openclaw/blob/v2026.12.18/src/agents/openclaw-tools.plugin-context.ts) and [WhatsApp rules](https://github.com/openclaw/openclaw/blob/v2026.12.18/docs/channels/whatsapp.md) inform the optional reader checks. The host must separately verify native mentions.
+
+These references support design and source review. See [validation](../../../VALIDATION.md) for tests performed.

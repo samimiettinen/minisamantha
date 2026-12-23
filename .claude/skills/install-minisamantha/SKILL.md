@@ -1,6 +1,6 @@
 ---
 name: install-minisamantha
-description: Supervise a new limited MiniSamantha OpenClaw installation on a Mac mini with GPT-5.6 Sol, local memory, and T1-T5 isolation. Use only for an explicit operator setup request.
+description: Guide a fresh MiniSamantha installation on a separate Mac, Linux host or Windows PC with WSL2. Verify logins, isolation, memory, WhatsApp and recovery. Invoke manually.
 disable-model-invocation: true
 ---
 

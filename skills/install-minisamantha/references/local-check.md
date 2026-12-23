@@ -14,11 +14,11 @@ python3 scripts/check_install.py \
   --openclaw /absolute/path/to/openclaw.mjs
 ```
 
-Only run trusted installed binaries. This is not an installer, an advisory scanner, or a sandbox for an untrusted CLI. The dated version gate accepts stable OpenClaw 2026.10.6 or newer and patched Node 24.22.1+ or 26.12.1+ on those respective major lines. Recheck upstream requirements; passing an old minimum does not establish that later vulnerabilities are fixed.
+Use trusted installed binaries only. The dated gate accepts stable OpenClaw 2026.12.18 or newer with Node 24.24.0+ on 24.x or 26.15.1+ on 26.x. Check later advisories, plugin availability and the running service separately. The checker uses a temporary HOME. Earlier test output below is historical.
 
 ## What it does
 
-The script generates a temporary profile with synthetic owner/T2/T3 identities, closed channels, isolated OpenClaw state/home/config paths, and a minimal environment without inherited provider credentials or `NODE_OPTIONS`. It runs:
+The script generates a temporary profile with synthetic owner/T2/T2A/T3 identities, closed channels, isolated OpenClaw state/home/config paths, and a minimal environment without inherited provider credentials or `NODE_OPTIONS`. It runs:
 
 ```text
 node --version

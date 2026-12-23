@@ -1,18 +1,12 @@
 # Security maintenance for the limited starter
 
-Checked 2026-10-22. These are operator checks for the existing design: GPT‑5.6 Sol, local file-based memory, read-only owner access, zero group tools, and the existing Docker tool sandbox. No additional service, memory backend, group-management automation, or permission grant is required.
+Reviewed on 23 December 2026. The starter retains GPT‑5.6 Sol, approved local memory, read-only owner access, closed group tools and a Docker sandbox.
 
 ## 1. Use a patched runtime that OpenClaw supports
 
-The [Node.js October 2026 security release](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases) fixes CVE-2026-111497, a high-severity Brotli decoder flaw with possible remote code execution. It also addresses DNS, TLS validation, HTTP keep-alive, permission-model and randomness issues, and compromised eMudhra certificate keys. Exact affected release lines differ by issue.
+The [OpenClaw installation guidance](https://docs.openclaw.ai/install) recommends Node 26 and identifies patched baselines for both supported lines. MiniSamantha accepts stable Node 24.24.0+ on 24.x and 26.15.1+ on 26.x. Check [Node security updates](https://nodejs.org/en/blog/vulnerability) and [OpenClaw advisories](https://github.com/openclaw/openclaw/security/advisories) before approving a version.
 
-| Node line | October fix floor | This OpenClaw baseline |
-| --- | --- | --- |
-| 22 | 22.23.4 | Does not satisfy OpenClaw 2026.10.6's engine requirement |
-| 24 LTS | 24.22.1 | Preferred supported line; select a current patched release |
-| 26 | 26.12.1 | Supported alternative; select a current patched release |
-
-[OpenClaw 2026.10.6](https://github.com/openclaw/openclaw/releases/tag/v2026.10.6) is a **published stable release**, confirmed against its [npm metadata](https://registry.npmjs.org/openclaw/2026.10.6). It requires patched Node 24 or 26; its release notes report Docker images updated to Node 24.22.1. These are dated minimums, not a promise that they cover later advisories. A merged PR, `main`, or beta is not a released stable fix; record the exact published artifact that contains a needed correction. The scaffold's older schema test does not certify 2026.10.6 compatibility.
+[OpenClaw 2026.12.18](https://github.com/openclaw/openclaw/releases/tag/v2026.12.18) was the latest stable release observed for this review. A newer prerelease is outside the baseline. Compare the stable release with the package registry before installing. The version gate checks minimums only. Run the actual CLI and acceptance tests on the chosen host.
 
 Inspect the executable used by the **running gateway**, its service-manager launch path/environment, and any container or vendor-bundled runtime. A patched `node -v` in an interactive shell does not prove those runtimes changed. Check the chosen package manager's available version before upgrading; do not assume Homebrew or another distribution has the fix. Vendor-bundled runtimes need a supported vendor update, not a manual replacement inside a signed application.
 

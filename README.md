@@ -1,10 +1,31 @@
 # MiniSamantha
 
-A deliberately limited AI employee for a Mac mini: **OpenClaw + GPT‑5.6 Sol**, a separate identity, local file-based memory, and T1–T5 trust boundaries. No MemoriLabs, trading access, personal browser sessions, or autonomous publishing.
+Build an OpenClaw agent on a **dedicated Mac, Linux computer or Windows PC with WSL2**. Keep your everyday computer separate. Start with one private owner, a separate WhatsApp identity and a local memory index. Test one room before allowing group use.
 
-This is an **operator-invoked installation skill and starter kit**, not a security product or a clone of Samantha's private installation. It prepares a separate deployment; it does not modify an existing Samantha. Source repository: [samimiettinen/minisamantha](https://github.com/samimiettinen/minisamantha).
+This is a supervised installation kit for a new deployment. It includes a Claude Code entry point, a portable operator skill and offline tests. The default agent has no personal browser, shell, publishing or financial access. The model stays fixed to GPT‑5.6 Sol until separately reviewed.
 
-**Security guidance refreshed — 2026-10-22:** use a reviewed, patched OpenClaw/Node combination before activation. The dated baseline is **OpenClaw 2026.10.6 with Node 24.22.1+ on the 24 line or 26.12.1+ on the 26 line**; prefer the supported patched Node 24 LTS line. Recheck upstream before installing. See the [security maintenance checklist](skills/install-minisamantha/references/security-maintenance.md) for sources, actual-process verification, dependency review, and recovery.
+## Start here
+
+1. [Prepare the host and separate logins](skills/install-minisamantha/references/dedicated-hosts.md). Choose how you will recover access and administer the machine remotely.
+2. [Install the reviewed version](skills/install-minisamantha/references/install.md). Create a fresh disabled profile and test it using synthetic information.
+3. [Link WhatsApp and test both allowed and denied messages](skills/install-minisamantha/references/whatsapp.md). Stop at owner-only access if any group test fails.
+4. [Add memory and skills one at a time](skills/install-minisamantha/references/capabilities.md). Keep a record of what you enabled and how to undo it.
+
+## Try two common tasks offline
+
+| Task | Start here | Default |
+| --- | --- | --- |
+| Coordinate two agents in one WhatsApp room | [T2A guide and demo](skills/install-minisamantha/references/t2a.md) | A human opens a task. One named peer may request one agreed review, comparison or summary. Live peer dispatch needs a host adapter and stays off. |
+| Find evidence in a long YouTube video | [Reader setup](extensions/youtube-reader/README.md) · [Agent instructions](extensions/youtube-reader/skills/youtube-transcript/SKILL.md) | Read captions first. Human room grants and private local transcription are separate opt-ins. |
+
+From the repository root, use Python 3.10+ and a supported Node version. These commands do not connect to WhatsApp, YouTube or a model.
+
+```sh
+python3 -B skills/install-minisamantha/scripts/t2a.py
+python3 -B -m unittest discover -s tests -v
+```
+
+**Release review, 23 December 2026.** The installation target is [OpenClaw 2026.12.18](https://github.com/openclaw/openclaw/releases/tag/v2026.12.18). This kit requires Node 24.24.0+ on the 24 line or 26.15.1+ on the 26 line. Check [upstream requirements](https://docs.openclaw.ai/install) and [maintenance guidance](skills/install-minisamantha/references/security-maintenance.md) before installation. Release review and synthetic tests leave live hardware, provider and WhatsApp acceptance to the operator.
 
 **Verification status:** not independently security-certified or live-deployment audited. **T1–T5 are this project's conventions, not built-in OpenClaw security classes.** Offline checks do not prove that a running gateway enforces them. See [validation evidence and untested boundaries](VALIDATION.md) and [private vulnerability reporting](SECURITY.md).
 
@@ -13,7 +34,7 @@ This is an **operator-invoked installation skill and starter kit**, not a securi
 | OpenClaw 2026.9.8 | Scaffold schema and disabled-profile audit checked on 2026-10-10; historical reference, not a current security recommendation |
 | OpenClaw 2026.10.2 | Local CLI version and channel-login help inspected on 2026-10-12; no full deployment compatibility test |
 | OpenClaw 2026.10.6 / Node 24.22.1 | Disposable owner/T2/T3 scaffold accepted by the real CLI on 2026-10-22; file SecretRef resolved; Doctor/audit warnings reviewed. No running gateway tested |
-| Node 26.12.1+ on the 26 line | Meets the reviewed release's engine requirement; not exercised in this kit's CLI compatibility run |
+| OpenClaw 2026.12.18, Node 24/26 | Reviewed release and plugin interfaces. Verify the actual host, plugin, linked phone, gateway process and sandbox. |
 | `openai/gpt-5.6-sol` | Intentional fixed model; verify access in the actual account/runtime; no fallback if unavailable |
 | Live WhatsApp, model, sandbox, restore | Operator acceptance tests required; not established by this repository's CI |
 
@@ -22,7 +43,7 @@ Version and model information ages quickly. Check the target release and advisor
 ## What you get
 
 - [Installation skill](skills/install-minisamantha/SKILL.md): staged setup, approval gates, and handover.
-- [Mac mini runbook](skills/install-minisamantha/references/install.md): prerequisites, model login, WhatsApp, backups, and restart recovery.
+- [Installation runbook](skills/install-minisamantha/references/install.md): prerequisites, model login, WhatsApp, backups, and restart recovery.
 - [T1–T5 policy](skills/install-minisamantha/references/security.md): enforced controls versus behavioral instructions.
 - [Memory without MemoriLabs](skills/install-minisamantha/references/memory.md): transcripts, source-backed wiki, a small file graph, and portable records.
 - [Recommended extensions](skills/install-minisamantha/references/recommended-extensions.md): transcript-first YouTube reading and Lossless Claw context management, with scoped rollout and tests.
@@ -30,7 +51,7 @@ Version and model information ages quickly. Check the target release and advisor
 - [Optional local compatibility check](skills/install-minisamantha/references/local-check.md): exercise your installed CLI on a disposable starter and read `PASS`, `WARN`, `FAIL`, and `NOT RUN` results.
 - [Deployment review](skills/install-minisamantha/references/deployment-review.md): context and recovery requirements, organisational-use checks, and Finnish language quality.
 - [Acceptance tests](skills/install-minisamantha/references/acceptance.md): positive and negative tests required before enabling groups.
-- [First jobs](skills/install-minisamantha/references/first-jobs.md): four starter playbooks, from guest question sets to research notes, so the deployment does real work within the same limits.
+- [First jobs](skills/install-minisamantha/references/first-jobs.md): six starter playbooks, from guest question sets to research notes, so the deployment does real work within the same limits.
 - A standard-library Python scaffold tool, persona/policy templates, and offline regression tests.
 
 ## Small by design
@@ -39,6 +60,7 @@ Version and model information ages quickly. Check the target release and advisor
 | --- | --- | --- |
 | T1 | Verified owner, private DM | GPT‑5.6 Sol; read approved private workspace; draft work and memory updates |
 | T2 | Explicitly admitted collaboration group | Same main model; tagged, reply-only analysis of supplied text/code |
+| T2A | One collaboration group with designated peers | [Human-led handoffs](skills/install-minisamantha/references/t2a.md), no automatic peer or tool admission |
 | T3 | Explicitly admitted ordinary group | Tagged questions, summaries, and drafting from that room's text |
 | T4 | Restricted / abusive context | No admission or reply; owner reviews separately |
 | T5 | Unknown / hostile context | No admission, model call, tools, or memory access |
@@ -49,7 +71,7 @@ Production groups stay disabled until strict-tag ingress tests pass, including n
 
 The starter has no autonomous file writes, shell, web fetching, MCP servers, or cross-session tools. The operator maintains memory from proposed patches. A later read-only public-research extension is described, but is **not enabled**. Replies to an admitted request are the only routine external output. A human publishes drafts elsewhere.
 
-Recommended next additions are a **YouTube reading skill** that summarizes verified transcripts, and **Lossless Claw** for retaining and retrieving compacted conversation history. Neither is bundled, installed, or enabled automatically. Start in T1; extend YouTube reading to selected T2/T3 rooms only after isolation tests. Lossless context must never become a shared private/group memory pool. See the [extension guide](skills/install-minisamantha/references/recommended-extensions.md).
+Test [YouTube reading](extensions/youtube-reader/README.md) in T1 first. Keep context management separate. Lossless Claw is optional and must never pool private and group history. See the [extension guide](skills/install-minisamantha/references/recommended-extensions.md).
 
 ## Seven rules, and where the kit implements them
 
@@ -57,7 +79,7 @@ From the talk *What Samantha does all day — and what I never let her touch*. *
 
 | Rule | In this kit | Type |
 | --- | --- | --- |
-| 1. Give the agent its own identity | Separate standard macOS user, new named profile, its own WhatsApp number; never the owner's Apple ID, browser, or email | Procedure; operator acceptance test required |
+| 1. Give the agent its own identity | Separate standard OS user, new named profile, its own WhatsApp number; never the owner's Apple ID, browser, or email | Procedure; operator acceptance test required |
 | 2. Treat every group chat as untrusted input | One agent and workspace per admitted group, all group tools denied, no private files in group workspaces | Config, plus behavioral refusals |
 | 3. Isolation beats personality. Fail closed | No model fallbacks, T4/T5 absent from routing, an unbound placeholder agent prevents fallback into T1 | Config |
 | 4. Explicit allowlists, no wildcards | Exact owner and group bindings, sender lists, wildcard and malformed IDs rejected by the scaffold | Config |
@@ -75,11 +97,11 @@ Safe and idle is still a chatbot with a name. After the owner DM passes its test
 
 Before customer-data use, **run a use-case review with [samimiettinen/tekoalyasetus](https://github.com/samimiettinen/tekoalyasetus)** in the operator's approved environment, starting from a minimised system description rather than raw customer records. If the working language is Finnish, **use [samimiettinen/suomen-kieli](https://github.com/samimiettinen/suomen-kieli)** for drafting and final language review. These are recommended companion workflows, not automatically installed dependencies or compliance certification. See [how to use them](skills/install-minisamantha/references/deployment-review.md).
 
-Read the skill and runbook first. You need a separate standard macOS account, Docker-compatible runtime, a model account with actual GPT‑5.6 Sol access, and a separate WhatsApp number if using that channel. Start with owner-only access, then one test group. A 16 GB Apple Silicon Mac mini is the baseline; no large local model is installed.
+Read the skill and runbook first. You need a separate standard OS account, Docker-compatible runtime, a model account with actual GPT‑5.6 Sol access, and a separate WhatsApp number if using that channel. Start with owner-only access, then one test group. A 16 GB Apple Silicon Mac mini is the baseline; no large local model is installed.
 
 Use an operator-controlled OpenClaw workspace to install this skill at `<operator-workspace>/skills/install-minisamantha/`. Copy the **whole** `skills/install-minisamantha` directory, not only `SKILL.md`. If the operator agent has a skill allowlist, explicitly add `install-minisamantha`. Do not install this operational skill into group-agent workspaces or broaden their permissions to run it. Ask the operator agent:
 
-> Use install-minisamantha to plan a new Mac mini installation. Inspect only until I approve the exact target profile and installation steps. Keep GPT‑5.6 Sol, exclude MemoriLabs, and fail closed for unknown groups.
+> Use install-minisamantha to plan a fresh installation on a dedicated host. Inspect only until I approve the exact target profile and installation steps. Keep GPT‑5.6 Sol, exclude MemoriLabs, and fail closed for unknown groups.
 
 For **Claude Code**, this repository includes a project-local `/install-minisamantha` wrapper. Open the repository in Claude Code, review its workspace-trust prompt, and invoke the command explicitly. Claude Code is the supervised installer; OpenClaw remains the deployed gateway, and GPT‑5.6 Sol remains its brain. Do not use permission-bypass flags. The wrapper has been statically checked, not exercised in a live Claude Code session.
 
@@ -89,6 +111,14 @@ For WhatsApp, follow the runbook's [QR linking steps](skills/install-minisamanth
 
 ## Check the kit locally
 
+On the separate target computer, run the preflight as the intended standard user before installing. It checks common group memberships, file paths and available commands without executing those commands or contacting a gateway.
+
+```sh
+python3 -B skills/install-minisamantha/scripts/check_host.py
+```
+
+For development, run the synthetic tests from the repository root with Python 3.10 or later.
+
 ```sh
 python3 -m unittest discover -s tests -v
 ```
@@ -97,7 +127,7 @@ Tests use synthetic identities and temporary directories. They do not call a mod
 
 With a reviewed Node/OpenClaw pair already installed, optionally run `python3 skills/install-minisamantha/scripts/check_install.py` to validate a disposable scaffold using the real CLI. New profiles keep the gateway token in a protected file referenced by config and explicitly disable personal browser-profile import. See [the local check and its warning explanations](skills/install-minisamantha/references/local-check.md).
 
-The current disposable schema/credential check used OpenClaw **2026.10.6** and Node **24.22.1**. Historical 2026.9.8 results are retained as history, **not an installation recommendation**. Validate the actual deployment and complete live acceptance before activation. See [sources and limitations](skills/install-minisamantha/references/sources.md).
+An earlier disposable schema/credential check used OpenClaw **2026.10.6** and Node **24.22.1**. Historical 2026.9.8 results are retained as history, **not an installation recommendation**. Validate the actual deployment and complete live acceptance before activation. See [sources and limitations](skills/install-minisamantha/references/sources.md).
 
 Quality refresh, 2026-10-12: the group template now prioritises the current request over history, distinguishes old media from current attachments, and instructs recovery to use the retained original request. The runtime must actually retain that request. New acceptance scenarios cover these failures and strict mentions. Samantha's version-specific runtime hotfixes and broader production permissions are **not** included; prompt improvements alone do not establish those runtime guarantees.
 
@@ -115,14 +145,17 @@ The source presentation is not distributed. The MIT notice is not evidence of ri
 
 ## Suomeksi
 
-MiniSamantha on aloituspaketti tarkoituksella rajatulle tekoälytyöntekijälle Mac minillä. Se perustuu Samanthan, Neuvottelija-podcastin tekoälytyöntekijän, rakenteeseen, mutta on pienempi ja varovaisempi: OpenClaw, GPT-5.6 Sol, oma macOS-käyttäjä ja WhatsApp-numero, paikallinen tiedostopohjainen muisti ja luottamustasot T1–T5.
+MiniSamanthan avulla voit ottaa OpenClaw-agentin käyttöön erillisellä Macilla, Linux-koneella tai Windows-tietokoneella WSL2:ssa. Jätä oma työkoneesi erilleen. Anna agentille oma käyttäjätili ja WhatsApp-numero. Tarkista aluksi, että vain omistaja saa vastauksen yksityisviestiin.
 
 - **T1** on omistajan yksityisviesti. MiniSamantha lukee hyväksyttyä työtilaa ja luonnostelee, mutta ei kirjoita tiedostoja, lähetä viestejä eikä julkaise.
-- **T2 ja T3** ovat erikseen hyväksyttyjä ryhmiä. MiniSamantha vastaa vain, kun hänet mainitaan, eikä hänellä ole työkaluja eikä pääsyä yksityiseen muistiin.
-- **T4 ja T5** eli rajoitetut ja tuntemattomat ryhmät eivät pääse läpi lainkaan.
+- **T2 ja T3** ovat omistajan hyväksymiä ryhmiä. Kokeile ensin yhtä testiryhmää. Jos agentti vastaa ilman suoraa mainintaa, pidä ryhmät suljettuina.
+- **T2A** on ryhmä, jossa ihminen käynnistää tehtävän. Nimetty agentti voi pyytää toiselta agentilta yhden sovitun työvaiheen suoralla maininnalla. Kokeile ensin [paikallista testiä](skills/install-minisamantha/references/t2a.md). Agenttien välinen työnjako edellyttää erillistä kytkentää viestien vastaanottoon.
+- **T4- ja T5-ryhmille** ei määritetä käyttöoikeuksia. Tarkista estot ennen käyttöönottoa.
 
-Paketissa on asennusskilli Claude Codelle ja OpenClawille, asennusohje, hyväksymistestit ja neljä aloitustehtävää: kysymyspatteri vieraalle tai kokoukseen, paholaisen asianajajan muistio päätöksen tueksi, uutiskirjeluonnos ja tutkimusmuistio. Ne tekevät oikeaa työtä alusta asti avaamatta uusia oikeuksia. MiniSamantha luonnostelee, ihminen painaa nappia.
+[YouTube-lukija](extensions/youtube-reader/README.md) hakee ensin tekstityksen. Se osaa etsiä aihetta tai aikaleimaa myös pitkästä videosta. Paikallinen puheentunnistus on valinnainen ja rajattu omistajan yksityiskeskusteluun.
 
-Aloita lukemalla skilli ja asennusohje. Ota käyttöön ensin pelkkä oma yksityisviesti ja sitten yksi testiryhmä. Jos käsittelet organisaation asiakasdataa, arvioi käyttötapaus ensin [Tekoälyasetus-työkalupakilla](https://github.com/samimiettinen/tekoalyasetus). Suomenkielisiin vastauksiin sopii [Suomen kieli -skill](https://github.com/samimiettinen/suomen-kieli).
+Paketissa on asennusohje Claude Codelle ja OpenClawille, WhatsAppin tarkistustyökalu sekä kuusi työohjetta. Ohjeiden avulla voit esimerkiksi kokeilla uutta taitoa ja tarkistaa, mitä agentin kannattaa muistaa.
+
+Lue ensin [asennusohje](skills/install-minisamantha/references/install.md). Ota käyttöön ensin pelkkä oma yksityisviesti ja sitten yksi testiryhmä. Jos käsittelet organisaation asiakasdataa, arvioi käyttötapaus ensin [Tekoälyasetus-työkalupakilla](https://github.com/samimiettinen/tekoalyasetus). Suomenkielisiin vastauksiin sopii [Suomen kieli -skill](https://github.com/samimiettinen/suomen-kieli).
 
 Aloituspaketti ei ole tietoturvatuote eikä oikeudellista neuvontaa. Lisenssi on MIT.
