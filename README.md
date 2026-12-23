@@ -6,6 +6,8 @@ Build an OpenClaw agent on a **dedicated Mac, Linux computer or Windows PC with 
 
 Choose **GPT-6.2 Sol** or **Claude Opus 5.5** only when the exact account and OpenClaw route are covered by your monthly plan. [Preview the selection](skills/install-minisamantha/references/subscription.md) before applying it. The installer refuses mixed API-key credentials and missing model inventory. You verify the billing terms and disable overages. No automatic switch to a paid model.
 
+**[T2A offline demo](skills/install-minisamantha/references/t2a.md)** · Try one human-approved handoff locally. Peer requests over WhatsApp stay off. They require a separate gateway integration and a live acceptance test.
+
 ## Install with ChatGPT
 
 1. On the **separate computer**, sign in as the standard service user. Download the [repository ZIP](https://github.com/samimiettinen/minisamantha/archive/refs/heads/main.zip) or clone the repo. Review the revision and open the extracted folder. On Windows, work in the WSL2 Linux home directory.
@@ -37,17 +39,17 @@ For difficult names, compare timestamps, raw words and glossary suggestions sepa
 
 | Task | Start here | Default |
 | --- | --- | --- |
-| Coordinate two agents in one WhatsApp room | [T2A guide and demo](skills/install-minisamantha/references/t2a.md) | A human opens a task. One named peer may request one agreed review, comparison or summary. Live peer dispatch needs a host adapter and stays off. |
+| Compare two drafts against fixed criteria | [T2A offline rehearsal](skills/install-minisamantha/references/t2a.md) | Count simulated model calls and replies for a valid request, a quote, a replay and two cancellations. Live WhatsApp handoffs require a gateway integration and a separate test. |
 | Find evidence in a long YouTube video | [Reader setup](extensions/youtube-reader/README.md) · [Agent instructions](extensions/youtube-reader/skills/youtube-transcript/SKILL.md) | Read captions first. Human room grants and private local transcription are separate opt-ins. |
 
 From the repository root, use Python 3.10+ and a supported Node version. These commands do not connect to WhatsApp, YouTube or a model.
 
 ```sh
-python3 -B skills/install-minisamantha/scripts/t2a.py
+python3 -B skills/install-minisamantha/scripts/t2a_rehearsal.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-**Release review, 23 December 2026.** The installation target is [OpenClaw 2026.12.18](https://github.com/openclaw/openclaw/releases/tag/v2026.12.18). This kit requires Node 24.24.0+ on the 24 line or 26.15.1+ on the 26 line. Check [upstream requirements](https://docs.openclaw.ai/install) and [maintenance guidance](skills/install-minisamantha/references/security-maintenance.md) before installation. Release review and synthetic tests leave live hardware, provider and WhatsApp acceptance to the operator.
+**Release review, 23 December 2026.** The installation target is [OpenClaw 2026.12.18](https://github.com/openclaw/openclaw/releases/tag/v2026.12.18). New installations and CI use [Node.js 26.15.1 LTS](https://nodejs.org/en/blog/release/v26.15.1). With nvm, run `nvm use` at the repository root after installing the [pinned version](.nvmrc). The compatibility check still accepts patched 24.x installations from 24.24.0 and stable 26.x from 26.15.1. Check [upstream requirements](https://docs.openclaw.ai/install) and [maintenance guidance](skills/install-minisamantha/references/security-maintenance.md) before installation. Release review and synthetic tests leave live hardware, provider and WhatsApp acceptance to the operator.
 
 **Verification status:** not independently security-certified or live-deployment audited. **T1–T5 are this project's conventions, not built-in OpenClaw security classes.** Offline checks do not prove that a running gateway enforces them. See [validation evidence and untested boundaries](VALIDATION.md) and [private vulnerability reporting](SECURITY.md).
 
@@ -82,7 +84,7 @@ Version and model information ages quickly. Check the target release and advisor
 | --- | --- | --- |
 | T1 | Verified owner, private DM | Selected plan model with read-only workspace access for drafting and memory proposals |
 | T2 | Explicitly admitted collaboration group | Same main model; tagged, reply-only analysis of supplied text/code |
-| T2A | One collaboration group with designated peers | [Human-led handoffs](skills/install-minisamantha/references/t2a.md), no automatic peer or tool admission |
+| T2A | One human-approved step for a named peer | [Offline handoff](skills/install-minisamantha/references/t2a.md) only. The WhatsApp pilot admits the owner and grants no peer tools. |
 | T3 | Explicitly admitted ordinary group | Tagged questions, summaries, and drafting from that room's text |
 | T4 | Restricted / abusive context | No admission or reply; owner reviews separately |
 | T5 | Unknown / hostile context | No admission, model call, tools, or memory access |
@@ -113,7 +115,7 @@ From the talk *What Samantha does all day — and what I never let her touch*. *
 
 Safe and idle is still a chatbot with a name. After the owner DM passes its tests, run one [starter playbook](skills/install-minisamantha/references/first-jobs.md) on non-sensitive material: a question set for a guest, a devil's advocate memo before a decision, a newsletter draft from transcripts, or a research note. The scaffold copies the playbooks into the owner workspace; the owner agent reads them with its existing read-only tool. Review five outputs a week against each playbook's quality bar and improve the playbook, not the permissions.
 
-## Start here
+## Deployment and installation options
 
 **A small organisational-use caution:** using this installation with an organisation's customer data may bring the deployment and its operator under EU AI Act obligations. Customer data alone does not determine scope or make a system high-risk: purpose, role, and applicable exceptions matter. Do not assume the personal, non-professional-use exception covers organisational work; assess GDPR and confidentiality separately. See the Commission's [scope guidance](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2) and [risk overview](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai). This is a setup reminder, not legal advice.
 
@@ -167,11 +169,11 @@ The source presentation is not distributed. The MIT notice is not evidence of ri
 
 ## Suomeksi
 
-MiniSamanthan avulla voit ottaa OpenClaw-agentin käyttöön erillisellä Macilla, Linux-koneella tai Windows-tietokoneella WSL2:ssa. Jätä oma työkoneesi erilleen. Anna agentille oma käyttäjätili ja WhatsApp-numero. Tarkista aluksi, että vain omistaja saa vastauksen yksityisviestiin.
+MiniSamanthan [asennusohje](skills/install-minisamantha/references/install.md) ja testit käyttävät Node.js-versiota 26.15.1 LTS. Voit ottaa OpenClaw-agentin käyttöön erillisellä Macilla, Linux-koneella tai Windows-tietokoneella WSL2:ssa. Jätä oma työkoneesi erilleen. Anna agentille oma käyttäjätili ja WhatsApp-numero. Tarkista aluksi, että vain omistaja saa vastauksen yksityisviestiin.
 
 - **T1** on omistajan yksityisviesti. MiniSamantha lukee hyväksyttyä työtilaa ja luonnostelee, mutta ei kirjoita tiedostoja, lähetä viestejä eikä julkaise.
 - **T2 ja T3** ovat omistajan hyväksymiä ryhmiä. Kokeile ensin yhtä testiryhmää. Jos agentti vastaa ilman suoraa mainintaa, pidä ryhmät suljettuina.
-- **T2A** on ryhmä, jossa ihminen käynnistää tehtävän. Nimetty agentti voi pyytää toiselta agentilta yhden sovitun työvaiheen suoralla maininnalla. Kokeile ensin [paikallista testiä](skills/install-minisamantha/references/t2a.md). Agenttien välinen työnjako edellyttää erillistä kytkentää viestien vastaanottoon.
+- **T2A** on [paikallinen koe](skills/install-minisamantha/references/t2a.md). Ihminen hyväksyy yhden työvaiheen, esimerkiksi kahden luonnoksen vertailun. Koe näyttää, milloin mallikutsu käynnistyisi ja milloin vastaus lähtisi. Agenttien välinen työnjako WhatsAppissa vaatii erillisen sovittimen ja kokeen oikealla laitteella.
 - **T4- ja T5-ryhmille** ei määritetä käyttöoikeuksia. Tarkista estot ennen käyttöönottoa.
 
 [YouTube-lukija](extensions/youtube-reader/README.md) hakee ensin tekstityksen. Se osaa etsiä aihetta tai aikaleimaa myös pitkästä videosta. Paikallinen puheentunnistus on valinnainen ja rajattu omistajan yksityiskeskusteluun.

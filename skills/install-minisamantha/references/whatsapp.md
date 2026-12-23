@@ -15,7 +15,7 @@ Run from the skill directory on the dedicated computer. Use the same non-admin l
 | owner | On | Exact owner only | Disabled | One reply to the owner, no reply to a different sender or room |
 | pilot | On | Exact owner only | One test room, owner as sole sender | Approved native mention gets one reply. All negative cases pass. |
 
-For a [T2A collaboration room](t2a.md), start with the same human-only sender list. A peer can never grant itself a turn or a tool. Each agent operator sets and verifies their own activation rules.
+The [T2A demo](t2a.md) runs offline. Keep the same human-only sender list. Connecting a peer requires a separate host integration and a live test. A peer can never grant itself a turn or a tool. Each agent operator sets and verifies their own activation rules.
 
 The optional pilot requires exactly one T2, T2A or T3 room in the admitted map. T4/T5 entries stay unbound. An owner-only installation needs no group registry. For a new pilot, prepare one verified room at initial provisioning. Moving from no rooms to a pilot later requires a separate reviewed migration. Never recreate the live profile.
 

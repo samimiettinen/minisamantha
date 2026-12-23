@@ -1,5 +1,20 @@
 # Kit validation
 
+## Single handoff and Node.js 26.15.1 LTS, 23 December 2026
+
+Automated maintainer review against public base `1bdfda5`. The [offline rehearsal](skills/install-minisamantha/references/t2a.md) uses fictional documents, synthetic transport data and local callbacks. It opens no listener and leaves the starter profile unchanged.
+
+| Check | Result |
+| --- | --- |
+| Python 3.12.13 and 3.14.6 on macOS, Node.js 26.15.1 | All 92 tests passed on each interpreter with Gitleaks enabled. This includes wrappers for 18 reader and four room-clip tests. |
+| Single-step handoff | 19 tests across the gate and reference adapter. Eight racing requests shared one worker call and one reply. A restart did not reopen the grant. Changed criteria or sources, sender conflicts and revoked access blocked the affected operation. |
+| Worker calls / reply attempts | Approved 1/1, quote only 0/0, replay 0/0, cancelled before dispatch 0/0, cancelled during work 1/0. These are counts at simulated boundaries. |
+| Runtime | The repository pin, both extension engine ranges and the disposable installation check agree on the default Node.js release. Patched 24.x installations retain compatibility. |
+| Publication checks | Gitleaks 8.30.1 reported zero findings in local history, current files and commit metadata. The noreply email policy passed. |
+| Live integration and independent review | NOT RUN. Real identity resolution, suppression of the default dispatcher, worker isolation, provider calls, device delivery and the running service's Node.js version require separate verification. |
+
+Run [the publication checks](PUBLICATION.md) and [the offline test commands](skills/install-minisamantha/references/t2a.md#try-it-without-a-phone) at the reviewed revision. Validate independent assessment separately from delivery permissions.
+
 ## Finnish voice and plan selection, 23 December 2026
 
 This revision builds on public base `344a696`. Run `python3 -B -m unittest discover -s tests -v`. All 81 tests passed locally on macOS under Python 3.12 and 3.14 with Node 24 and the publication scanner available. The count includes Python wrappers around the Node suites.

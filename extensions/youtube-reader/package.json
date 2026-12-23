@@ -2,6 +2,7 @@
   "name": "minisamantha-youtube-reader",
   "version": "0.2.0",
   "type": "module",
+  "engines": { "node": ">=24.24.0 <25 || >=26.15.1 <27" },
   "openclaw": {
     "extensions": [
       "./index.mjs"

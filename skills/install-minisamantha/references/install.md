@@ -40,9 +40,20 @@ After channel admission, leave the Mini idle past its previous sleep interval wi
 
 ## 2. Pin and inspect OpenClaw
 
-Reviewed on 23 December 2026 against [OpenClaw 2026.12.18](https://github.com/openclaw/openclaw/releases/tag/v2026.12.18). Use patched Node 26.15.1 or later on 26.x, or 24.24.0 or later on 24.x. Check release metadata with `npm view openclaw dist-tags.latest` and `npm view openclaw@2026.12.18 version engines dist.integrity`. Compare with [upstream](https://github.com/openclaw/openclaw/releases/latest). Resolve conflicts or newer security fixes before pinning a version. Verify the installed service runtime separately.
+Reviewed on 23 December 2026 against [OpenClaw 2026.12.18](https://github.com/openclaw/openclaw/releases/tag/v2026.12.18). Use [Node.js 26.15.1 LTS](https://nodejs.org/en/blog/release/v26.15.1) for a new installation. Check release metadata with `npm view openclaw dist-tags.latest` and `npm view openclaw@2026.12.18 version engines dist.integrity`. Compare with [upstream](https://github.com/openclaw/openclaw/releases/latest). Resolve conflicts or newer security fixes before pinning a version. Verify the installed service runtime separately.
 
-**Before any package install or authentication**, inspect the executable and install destination under the intended standard user:
+The repository pins Node.js in `.nvmrc`. With a reviewed, user-local nvm installation, run the following from the repository root on the dedicated computer. Omit `nvm install` if this version is already present. With another manager, select the same release and run the last two checks. A standalone copy of the skill can use `nvm install 26.15.1` and `nvm use 26.15.1`.
+
+```sh
+nvm install
+nvm use
+node --version
+node -p 'process.execPath'
+```
+
+Confirm `v26.15.1` and the expected service account's binary. For an existing installation, review [the update and recovery steps](security-maintenance.md) first. Switching versions can change the global npm prefix and leave an existing service pointing to its old executable.
+
+**Before installing OpenClaw or signing in**, inspect the executable and install destination under the intended standard user:
 
 ```sh
 command -v openclaw

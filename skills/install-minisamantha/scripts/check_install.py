@@ -15,6 +15,7 @@ import tempfile
 from scaffold import scaffold
 
 POLICY_DATE = "2026-12-23"
+NODE_TARGET = (26, 15, 1)  # Keep the skill usable outside the repository checkout.
 GROUPS = [
     {"slug": "sample-t2", "jid": "111111111111111111@g.us", "tier": "T2"},
     {"slug": "sample-t2a", "jid": "333333333333333333@g.us", "tier": "T2A"},
@@ -114,7 +115,8 @@ def check_install(node, openclaw, scratch_dir=None, runner=run_command):
     scripts = Path(__file__).parent
     digest = hashlib.sha256((scripts / "scaffold.py").read_bytes() + Path(__file__).read_bytes()).hexdigest()
     report = {"scope": "disposable CLI checks; no running installation inspected",
-              "policy_date": POLICY_DATE, "scripts_sha256": digest, "versions": {}, "checks": []}
+              "policy_date": POLICY_DATE, "node_target": ".".join(map(str, NODE_TARGET)),
+              "scripts_sha256": digest, "versions": {}, "checks": []}
     checks = report["checks"]
     with tempfile.TemporaryDirectory(prefix="minisamantha-check-", dir=scratch_dir) as folder:
         root = Path(folder).resolve()
@@ -126,7 +128,7 @@ def check_install(node, openclaw, scratch_dir=None, runner=run_command):
             match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)\s*", result.stdout)
             version = tuple(map(int, match.groups())) if match else ()
             patched = (version and ((version[0] == 24 and version >= (24, 24, 0))
-                                    or (version[0] == 26 and version >= (26, 15, 1))))
+                                    or (version[0] == NODE_TARGET[0] and version >= NODE_TARGET)))
             checks.append({"check": "node_cli_baseline", "status": "PASS" if result.returncode == 0 and patched else "FAIL"})
             if version:
                 report["versions"]["node"] = ".".join(map(str, version))
@@ -176,7 +178,7 @@ def main():
         print(json.dumps(report, indent=2))
     else:
         print("MiniSamantha local check:", report["result"])
-        print("Node:", report["versions"].get("node", "unverified"),
+        print("Node target:", report["node_target"], "Selected:", report["versions"].get("node", "unverified"),
               "OpenClaw:", report["versions"].get("openclaw", "unverified"))
         for entry in report["checks"]:
             print(entry["status"] + ": " + entry["check"])

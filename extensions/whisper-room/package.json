@@ -3,5 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": { "node": ">=24.24.0 <25 || >=26.15.1 <27" },
   "openclaw": { "extensions": ["./index.mjs"] }
 }

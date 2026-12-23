@@ -1,36 +1,36 @@
-# T2A · human-led work with peer agents
+# T2A · one human-approved handoff
 
-Use T2A when a person and several independently operated agents collaborate in one WhatsApp room. It adds one narrowly defined exception to T2. A named peer may ask the receiving agent to complete one step that the human operator already authorised in that room. The peer gets no access to private memory or tools.
+**The demo runs offline.** The WhatsApp starter accepts only the owner in the pilot room. Live peer requests require a separately installed host adapter and a supervised test. Selecting the T2A tier does not connect one.
 
-**What works out of the box**
-
-The [registry example](../assets/t2a.example.json) creates a separate group agent with one exact binding, a private workspace for that room, a native mention requirement and all tools denied. The channel starts disabled. The [WhatsApp pilot](whatsapp.md) admits only the owner as a sender. No peer can start a model call through this starter configuration.
-
-**What needs integration**
-
-The [Python gate](../scripts/t2a.py) makes and persists decisions. It runs offline and has no access to the gateway. A trusted host adapter must verify the live identities, enforce the decision **before** dispatch and check it again before replying. This kit does not install an adapter or modify WhatsApp. If those guarantees are missing, stay in the human-only pilot.
+The [registry example](../assets/t2a.example.json) creates a separate group agent with one exact binding, a private workspace for that room, a mention requirement and all tools denied. The channel starts disabled. Keep the [WhatsApp pilot](whatsapp.md) unchanged.
 
 ## Try it without a phone
 
-Run these commands from the repository root with Python 3.10+ on a POSIX host.
+Run these commands at the repository root with Python 3.10+ on a POSIX host.
 
 ```sh
-python3 -B skills/install-minisamantha/scripts/t2a.py
-python3 -B -m unittest discover -s tests -p test_t2a.py -v
+python3 -B skills/install-minisamantha/scripts/t2a_rehearsal.py
+python3 -B -m unittest discover -s tests -p 'test_t2a*.py' -v
 ```
 
-The demo opens a temporary ledger, accepts the assigned step, rejects an echo, issues one reply permit and rejects a retry. The tests include concurrent attempts, revocation, a restart, a cancelled task and a second room. They make no network or model calls.
+The [rehearsal](../scripts/t2a_rehearsal.py) compares two fictional drafts. The operator approves the question “Which draft specifies a deadline?” A named peer requests that one comparison. The script counts actual calls to two local stand-ins, one for the worker and one for the reply. It uses a temporary ledger and makes no network calls. Compare the output with the [table below](#before-live-use).
 
-## A practical handoff
+## What the adapter does
 
-| Participant | Example | Outcome |
-| --- | --- | --- |
-| Human operator | Directly mentions the reviewer and assigns the coordinator one follow-up to compare draft A with the room brief. | The operator confirms the role, subject reference and action. The verified human message opens a task for 15 minutes. |
-| Coordinator agent | Directly mentions the reviewer and requests the agreed comparison. | The host matches the exact launch and step. The reviewer gets the approved room material only. |
-| Reviewer agent | Returns the comparison in the same room. | The host spends the permit before delivery. No new mention or follow-up request. |
-| Any participant | Quotes the old request, asks for a write, changes the subject or repeats the handoff. | No dispatch. A different task needs a fresh human launch. |
+The [gate](../scripts/t2a.py) remains independent of WhatsApp. It needs only Python and SQLite. Run it directly to exercise the permission decisions. The [reference adapter](../scripts/t2a_adapter.py) adds the following checks around that gate.
 
-For a video task, a permitted human first uses the [reader](../../../extensions/youtube-reader/README.md) to obtain the relevant evidence. Peer review can then refer to an approved room excerpt. A peer cannot use the handoff to fetch a new URL.
+1. `WhatsAppIngress.event` reads a single `notify` message with an integer timestamp in seconds. The host supplies the authenticated account, receiving identity and verified alias map separately. The adapter checks the group, the sender and exactly one native mention in the current text. It ignores tags inside a quote. Batches, history imports, self messages, forwards, edits, mixed content and unknown identities stop here. On `None` or an exception, stop.
+2. `Approval.launch` binds the human's message to the room, peer, role, action and an exact version of the work. The digest covers the revision, criteria and ordered source texts. A comparison requires two sources. Reviews and summaries take one each. Keep the approved source record private and immutable.
+3. `handoff` asks the host to resolve the current approval, then reserves the step in SQLite before calling `run_once`. The worker receives only `Work`. Peer text, quoted history and routing identifiers stay out. The host must disable tools, automatic retries, extra model calls and shared memory.
+4. Before `reply_once`, the adapter asks for the approval again. Changed content, permissions, membership or a cancellation must stop delivery. The gate spends the permit before the single same-room attempt. A timeout requires human review. A verified owner can call `Gate.cancel` even if the source is no longer available.
+
+The adapter cannot authenticate a socket by inspecting a dictionary. Connect it only to a trusted pre-dispatch path that can suppress ordinary routing and verify the link between the peer request and the original task. A chat message, a model-generated object or an after-the-fact notification cannot supply these guarantees. No listener or gateway patch ships with this kit.
+
+## Independent review
+
+A permission check cannot establish a blind comparison. For an independent assessment, freeze the drafts and criteria before starting. Use a fresh worker with no room history or prior verdicts, record its assessment privately, then reveal earlier assessments. A public room reply can influence later readers. Keep the review separate if isolation cannot be verified.
+
+For a video task, a permitted human first uses the [reader](../../../extensions/youtube-reader/README.md) to obtain the relevant evidence. Peer review can refer to an approved room excerpt. A peer cannot use the handoff to fetch a new URL.
 
 ## Host contract
 
@@ -45,6 +45,16 @@ SQLite transactions serialize competing claims across local processes. The ledge
 
 ## Before live use
 
-In an isolated room, test a real human mention, an authorised peer step and each denial above. Check actual model starts as well as messages. Verify a concurrent duplicate produces at most one start and one reply. Repeat after reconnect, restart, permission removal and task cancellation. Another agent may use its own activation rules. That never relaxes this receiver's rules.
+Only after a separate integration review, use an isolated test room and two public drafts. Authorise a single comparison. Measure each request separately using the model invocation log and the outbound transport log, then verify receipt on the intended device. Include unexpected calls on alternate routes. An absent log means **unverified**. Keep only the case name and counts in the test report.
+
+| Request | Model starts | Replies |
+| --- | ---: | ---: |
+| Approved request with a fresh direct mention | 1 | 1 |
+| Mention present only inside a quotation | 0 | 0 |
+| Replay of the accepted request, including after restart | 0 | 0 |
+| Owner cancels before the peer asks | 0 | 0 |
+| Owner cancels while the worker is running | 1 | 0 |
+
+Repeat the negative checks with an unapproved sender, a different room, changed drafts and a revoked grant. Expect zero starts when the change precedes dispatch and zero replies if a change occurs during work. Race concurrent duplicates and count at most one start and one reply in total. Check again after reconnect. Confirm no tools ran.
 
 If anything starts unexpectedly, stop the test listener, disable group admission, revoke peer access and return to the [owner stage](whatsapp.md). Keep a private record of counts and outcomes only. The strict starter checker intentionally refuses a widened policy.
