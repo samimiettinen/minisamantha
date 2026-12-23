@@ -17,3 +17,16 @@ auth-profiles.json
 gateway-token
 openclaw.json
 groups.local.json
+
+# Keep the deployed speech environment and private language data outside source control.
+.venv/
+*.pt
+*.ogg
+*.opus
+*.wav
+*.aiff
+*.mp3
+names.json
+room-glossary.json
+private-glossary.json
+before-options-*.json

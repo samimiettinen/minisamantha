@@ -1,0 +1,15 @@
+{
+  "id": "minisamantha-whisper-room",
+  "name": "Local Whisper room clips",
+  "contracts": {"tools": ["review_voice_clip"]},
+  "activation": {"onStartup": true},
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["room", "agent"],
+    "properties": {
+      "room": {"type": "string", "pattern": "^[0-9]{5,30}(-[0-9]{5,30})?@g\\.us$"},
+      "agent": {"type": "string", "pattern": "^group-[a-z][a-z0-9-]{0,39}$"}
+    }
+  }
+}

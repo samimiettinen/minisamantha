@@ -88,28 +88,19 @@ openclaw --profile minisamantha secrets audit --check
 
 Review results privately; do not proceed if validation or secret resolution fails. A different destination requires explicitly setting both `OPENCLAW_STATE_DIR` and `OPENCLAW_CONFIG_PATH` for **every** command and service; the examples assume the named profile's standard location.
 
-## 4. Authenticate GPT‑5.6 Sol
+## 4. Select an included model and optional Finnish voice
 
-Choose one billing/auth route with the operator:
+Follow [monthly-plan selection](subscription.md) from the repository root. Keep the gateway stopped. Choose one supported subscription, check every routed agent, review the dry run and confirm included usage before applying. If neither candidate qualifies, leave the profile closed. Do not start a smoke test with the inactive legacy model.
 
-- Supported OpenAI/Codex account sign-in, subject to plan access, quotas, and current terms.
-- An OpenAI Platform project API key with separate billing and explicit monitoring/budget controls.
-
-Do not describe a subscription as unlimited or assume it covers API keys, embeddings, or other providers. The presentation's historical monthly cost is not a quote for the reader. Do not silently fall back to paid API billing or another model.
-
-Inspect the current CLI before authorizing:
+If requested, [install the Finnish voice package](../../whisper-medium-fi/README.md) now and run its local test before any WhatsApp connection. Return to the `skills/install-minisamantha` directory for the remaining commands. Verify the policy and configuration again.
 
 ```sh
-openclaw --profile minisamantha models auth login --help
-openclaw --profile minisamantha models auth login --provider openai
-openclaw --profile minisamantha models status --agent owner
+python3 -B scripts/check_whatsapp.py --stage closed
+openclaw --profile minisamantha config validate --json
+openclaw --profile minisamantha secrets audit --check
 ```
 
-Use the supported agent-scoped auth workflow for each activated group agent if profiles are not available there; consult the installed help. Do not symlink authentication directories or copy the operator's Codex home. Never expose tokens in prompts or command arguments.
-
-After any setup wizard or auth operation, compare the non-secret policy fields against the generated baseline and validate again. Do not accept a wizard's broader tool profile, fallback model, workspace, or channel defaults unnoticed.
-
-The scaffold fixes defaults **and every agent** to `openai/gpt-5.6-sol`, with empty fallbacks, and chooses the OpenClaw agent runtime explicitly. This avoids depending on native Codex-host tools for the starter. Authentication and runtime are separate decisions: account sign-in does not require giving a native coding harness host execution. If the exact account/runtime/model combination is unavailable, stop and report it. Do not invent model definitions or switch to GPT‑6.
+The next message uses model allowance. Obtain operator approval and check usage after one turn. Do not send sensitive material.
 
 Before channel connection, start only this profile in the foreground in a dedicated terminal:
 
@@ -132,7 +123,7 @@ Use [memory.md](memory.md). Edit the generated owner `USER.md` and `MEMORY.md` w
 
 Do not add Microsoft 365, mail, a broker connection, global browser cookies, MCP servers, or extra plugins on the first weekend. They need separate scopes, source review, version pins, disclosure review, and tests. Broader integrations are optional future work, not prerequisites.
 
-After the baseline passes, the two recommended next additions are [transcript-first YouTube reading and Lossless Claw](recommended-extensions.md). Follow that guide one extension at a time; neither is part of the scaffold or permission to widen group access. Keep the starter model GPT‑5.6 Sol and the no-MemoriLabs requirement.
+After the baseline passes, the two recommended next additions are [transcript-first YouTube reading and Lossless Claw](recommended-extensions.md). Follow that guide one extension at a time; neither is part of the scaffold or permission to widen group access. Keep the approved plan model and the no-MemoriLabs requirement.
 
 ## 6. Connect WhatsApp in stages
 

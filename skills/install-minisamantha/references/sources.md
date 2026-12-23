@@ -2,6 +2,10 @@
 
 Prepared 2026-10-10; quality, companion-workflow, and first-jobs review updated 2026-10-12; public security sources refreshed 2026-10-22. Product details change: recheck the installed version and authoritative documentation before executing an installation. This kit contains newly written templates and policies, not private source files or a redistribution of the presentation.
 
+## Voice and subscription selection, 23 December 2026
+
+See [model selection and billing checks](subscription.md) and [local Finnish voice](../../whisper-medium-fi/README.md). Interface review uses [OpenClaw v2026.12.18](https://github.com/openclaw/openclaw/tree/v2026.12.18), including local TTS, media scope, model metadata and auth. Historical fixed-model references below describe earlier revisions only.
+
 ## User-supplied design sources
 
 - Sami Miettinen, **What Samantha does all day — and what I never let her touch**, Vibe Coding Finland meetup, Verk, 7 October 2026, 17-page presentation. Especially pp. 3–4 (the three tests and her daily work, which shaped the starter playbooks), pp. 6–8 (tiers, routing, boundaries), p. 9 and p. 15 (the box and the kill switch), p. 11 (memory), pp. 12–13 (rules/starter), pp. 14–15 (Q&A).
