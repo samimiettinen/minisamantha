@@ -14,7 +14,7 @@ python3 scripts/check_install.py \
   --openclaw /absolute/path/to/openclaw.mjs
 ```
 
-Use trusted installed binaries only. The dated gate accepts stable OpenClaw 2026.12.18 or newer with Node 24.24.0+ on 24.x or 26.15.1+ on 26.x. Check later advisories, plugin availability and the running service separately. The checker uses a temporary HOME. Earlier test output below is historical.
+Use trusted installed binaries only. The report shows the Node.js target (26.15.1 LTS) and the version that actually ran. The dated gate accepts stable OpenClaw 2026.12.18 or newer with Node 24.24.0+ on 24.x or 26.15.1+ on 26.x. Check later advisories, plugin availability and the running service separately. The checker uses a temporary HOME. Earlier test output below is historical.
 
 ## What it does
 

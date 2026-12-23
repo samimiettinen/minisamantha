@@ -2,6 +2,11 @@
 
 Prepared 2026-10-10; quality, companion-workflow, and first-jobs review updated 2026-10-12; public security sources refreshed 2026-10-22. Product details change: recheck the installed version and authoritative documentation before executing an installation. This kit contains newly written templates and policies, not private source files or a redistribution of the presentation.
 
+## Runtime and handoff rehearsal, 23 December 2026
+
+- [Node.js 26.15.1 LTS](https://nodejs.org/en/blog/release/v26.15.1) is the default for this review. Check the [release index](https://nodejs.org/dist/index.json) and [OpenClaw runtime requirements](https://docs.openclaw.ai/install) before updating the pin.
+- The [offline adapter](../scripts/t2a_adapter.py) exercises a small subset of the input shapes used by OpenClaw 2026.12.18. See [message delivery](https://github.com/openclaw/openclaw/blob/v2026.12.18/extensions/whatsapp/src/inbound/message-delivery.ts), [normalisation](https://github.com/openclaw/openclaw/blob/v2026.12.18/extensions/whatsapp/src/inbound/message-normalization.ts) and [mention extraction](https://github.com/openclaw/openclaw/blob/v2026.12.18/extensions/whatsapp/src/inbound/extract.ts). Check the actual release and host path before any live integration.
+
 ## Voice and subscription selection, 23 December 2026
 
 See [model selection and billing checks](subscription.md) and [local Finnish voice](../../whisper-medium-fi/README.md). Interface review uses [OpenClaw v2026.12.18](https://github.com/openclaw/openclaw/tree/v2026.12.18), including local TTS, media scope, model metadata and auth. Historical fixed-model references below describe earlier revisions only.

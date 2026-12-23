@@ -34,7 +34,7 @@ def clean_report(kind):
 
 
 class LocalCheckTests(unittest.TestCase):
-    def run_check(self, node="v24.24.0\n", version="OpenClaw 2026.12.18 (abc1234)\n",
+    def run_check(self, node="v26.15.1\n", version="OpenClaw 2026.12.18 (abc1234)\n",
                   override=None, inspect=None):
         calls, roots = [], []
 
@@ -61,7 +61,7 @@ class LocalCheckTests(unittest.TestCase):
     def test_success_keeps_live_boundaries_not_run(self):
         report, calls = self.run_check()
         self.assertEqual(report["result"], "PASS")
-        self.assertEqual(report["versions"], {"node": "24.24.0", "openclaw": "2026.12.18"})
+        self.assertEqual(report["versions"], {"node": "26.15.1", "openclaw": "2026.12.18"})
         self.assertEqual(len(calls), 6)
         self.assertEqual([c["check"] for c in report["checks"] if c["status"] == "NOT RUN"],
                          list(checker.NOT_RUN))
@@ -69,12 +69,25 @@ class LocalCheckTests(unittest.TestCase):
         self.assertNotIn("--fix", sum(calls, []))
 
     def test_unpatched_or_unsupported_node_stops_before_openclaw(self):
-        for version in ("v24.23.9", "v26.15.0", "v24.22.1", "v22.23.4", "v25.0.0", "v26.15.1-rc.1", "unknown"):
+        for version in ("v24.23.9", "v26.15.0", "v24.22.1", "v22.23.4", "v25.0.0",
+                        "v26.15.1-rc.1", "v27.0.0-alpha.0.5.0", "v27.0.0", "unknown"):
             with self.subTest(version=version):
                 report, calls = self.run_check(node=version)
                 self.assertEqual(report["result"], "FAIL")
                 self.assertEqual(len(calls), 1)
-        self.assertEqual(self.run_check(node="v26.15.1")[0]["result"], "PASS")
+        for version in ("v24.24.0", "v26.15.1", "v26.15.2"):
+            with self.subTest(version=version):
+                self.assertEqual(self.run_check(node=version)[0]["result"], "PASS")
+
+    def test_node_target_matches_checkout_and_both_extensions(self):
+        root = SCRIPTS.parents[2]
+        pin = (root / ".nvmrc").read_text().strip()
+        report, _ = self.run_check(node="v" + pin)
+        self.assertEqual(report["node_target"], pin)
+        self.assertEqual(report["result"], "PASS")
+        for plugin in ("youtube-reader", "whisper-room"):
+            package = json.loads((root / "extensions" / plugin / "package.json").read_text())
+            self.assertEqual(package["engines"]["node"], f">=24.24.0 <25 || >={pin} <27")
 
     def test_old_or_prerelease_openclaw_stops_before_checks(self):
         for version in ("OpenClaw 2026.10.6", "OpenClaw 2026.12.17", "OpenClaw 2026.12.18-beta.1", "unknown"):
