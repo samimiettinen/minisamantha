@@ -1,6 +1,6 @@
 # Security maintenance for the limited starter
 
-Reviewed on 23 December 2026. The starter retains GPT‑5.6 Sol, approved local memory, read-only owner access, closed group tools and a Docker sandbox.
+Reviewed on 23 December 2026. The starter retains the selected plan model, approved local memory, read-only owner access, closed group tools and a Docker sandbox.
 
 ## 1. Use a patched runtime that OpenClaw supports
 

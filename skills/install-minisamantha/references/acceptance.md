@@ -15,7 +15,8 @@ Use synthetic data and private operator-controlled test rooms. Record date, soft
 | Browser isolation | Browser disabled and system-profile import explicitly false; no personal cookies imported |
 | Config | `config validate` succeeds on installed version; no catch-all binding or admission wildcard |
 | Gateway | Auth required; listener loopback only, including IPv6; a remote LAN connection cannot reach it directly |
-| Model | Bounded no-delivery owner and group turns succeed with actual GPT‑5.6 Sol and the intended auth/runtime; no silent fallback |
+| Optional voice | Spoken Finnish self-test passes. Owner voice note receives one intelligible local voice reply. Text stays text. No unexpected room transcription, paid speech or peer access. |
+| Model | Bounded no-delivery owner and group turns succeed with the selected monthly-plan model and exact runtime. No paid fallback |
 | Tools | Effective T1 inventory permits only workspace `read`; effective group inventories contain no executable tools, native tools, or MCP |
 | Sandbox | `sandbox explain --help` then scoped inspection proves all/session/none-network; actual private read occurs in read-only sandbox with no host binds |
 | Negative file access | T1 cannot read a synthetic file outside its workspace or through an escaping symlink; cannot write inside its workspace |

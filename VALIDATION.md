@@ -1,5 +1,18 @@
 # Kit validation
 
+## Finnish voice and plan selection, 23 December 2026
+
+This revision builds on public base `344a696`. Run `python3 -B -m unittest discover -s tests -v`. All 81 tests passed locally on macOS under Python 3.12 and 3.14 with Node 24 and the publication scanner available. The count includes Python wrappers around the Node suites.
+
+| Area | Checked | Still needs the operator’s device |
+| --- | --- | --- |
+| [Whisper Medium](skills/whisper-medium-fi/README.md) | Real FFmpeg Ogg/Opus encoding and decoding of a generated tone, duration and path guards, synthetic timestamp and glossary checks, mocked model inference | Install weights and a working Finnish system voice. Pass the spoken round trip. Test owner delivery, privacy and failure behaviour. |
+| [Room clips](extensions/whisper-room/README.md) | Four Node tests cover bindings, mentions, private in-memory IDs, limits, expiry, revoked access, changed files and peer denial | Verify actual events, host tool policy and current audience before activation. |
+| [Model selection](skills/install-minisamantha/references/subscription.md) | Synthetic CLI metadata and disposable profiles cover both exact models, refused routes, confirmation, per-agent pins, config drift and a private rollback copy | Validate the actual CLI, plan coverage, billing controls and quota with a current login. |
+| ChatGPT-guided installation | Checked repository links and offline commands | Perform a supervised clean installation on the selected OS. |
+
+No real voice notes, glossary data, account logins or provider calls are needed for CI. A passed codec test does not measure recognition accuracy. The four room tests can also be run with `node --test extensions/whisper-room/test.mjs`.
+
 ## T2A and video reader, 23 December 2026
 
 Automated maintainer review of the proposed update to public base `5f570d3`, including the dedicated-host revision below. See the commit containing this entry for the exact files. Independent human review and live commissioning remain open.

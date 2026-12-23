@@ -2,7 +2,29 @@
 
 Build an OpenClaw agent on a **dedicated Mac, Linux computer or Windows PC with WSL2**. Keep your everyday computer separate. Start with one private owner, a separate WhatsApp identity and a local memory index. Test one room before allowing group use.
 
-This is a supervised installation kit for a new deployment. It includes a Claude Code entry point, a portable operator skill and offline tests. The default agent has no personal browser, shell, publishing or financial access. The model stays fixed to GPT‑5.6 Sol until separately reviewed.
+[Install with ChatGPT](#install-with-chatgpt) · [Choose an included model](skills/install-minisamantha/references/subscription.md) · [Finnish WhatsApp voice](skills/whisper-medium-fi/README.md) · [Claude Code or manual setup](skills/install-minisamantha/references/install.md)
+
+Choose **GPT-6.2 Sol** or **Claude Opus 5.5** only when the exact account and OpenClaw route are covered by your monthly plan. [Preview the selection](skills/install-minisamantha/references/subscription.md) before applying it. The installer refuses mixed API-key credentials and missing model inventory. You verify the billing terms and disable overages. No automatic switch to a paid model.
+
+## Install with ChatGPT
+
+1. On the **separate computer**, sign in as the standard service user. Download the [repository ZIP](https://github.com/samimiettinen/minisamantha/archive/refs/heads/main.zip) or clone the repo. Review the revision and open the extracted folder. On Windows, work in the WSL2 Linux home directory.
+2. In ChatGPT with local project access, select this checkout. In a browser-only chat, share the [public repository](https://github.com/samimiettinen/minisamantha) and run the reviewed commands yourself on the separate host. Share only redacted pass/fail summaries. Keep the WhatsApp QR, phone numbers, OAuth prompts, passwords, private glossary and account details on the machine.
+3. Paste this request. Choose your plan before the first online turn.
+
+> Guide me through installing MiniSamantha on a separate computer. Read README.md and skills/install-minisamantha/SKILL.md at this revision. First identify my OS, service login and empty target profile. Give me one step and its expected result at a time. Start with the host check and offline tests. Ask before installing or linking anything. Keep the gateway stopped and WhatsApp closed. Help me check GPT-6.2 Sol or Claude Opus 5.5 against my monthly subscription. Stop if API billing or overages are possible. Ask whether I want local Finnish voice. Verify it with the synthetic test. Let me do sign-in and QR linking myself. Test one owner DM before any room. Finish with rollback instructions and a list of untested items.
+
+Run this first from the repository root on the target machine. It makes no installation changes.
+
+```sh
+python3 -B skills/install-minisamantha/scripts/check_host.py
+```
+
+## Finnish voice notes and replies
+
+Ask “Mitä me sovittiin?” in a private WhatsApp voice note. [Local Whisper Medium](skills/whisper-medium-fi/README.md) transcribes Finnish. The agent answers in short sentences and the local Finnish voice renders an Ogg/Opus reply. Speech needs no per-minute API. The answering model still receives text and uses your plan. Run the spoken self-test before enabling this option.
+
+For difficult names, compare timestamps, raw words and glossary suggestions separately. The [optional room reader](extensions/whisper-room/README.md) handles an explicitly requested clip in one approved room. It stays off in the starter. No recordings, personal names or private glossaries are included.
 
 ## Start here
 
@@ -35,7 +57,7 @@ python3 -B -m unittest discover -s tests -v
 | OpenClaw 2026.10.2 | Local CLI version and channel-login help inspected on 2026-10-12; no full deployment compatibility test |
 | OpenClaw 2026.10.6 / Node 24.22.1 | Disposable owner/T2/T3 scaffold accepted by the real CLI on 2026-10-22; file SecretRef resolved; Doctor/audit warnings reviewed. No running gateway tested |
 | OpenClaw 2026.12.18, Node 24/26 | Reviewed release and plugin interfaces. Verify the actual host, plugin, linked phone, gateway process and sandbox. |
-| `openai/gpt-5.6-sol` | Intentional fixed model; verify access in the actual account/runtime; no fallback if unavailable |
+| `openai/gpt-6.2-sol` or `anthropic/claude-opus-5-5` | Choose one verified subscription route before starting. The disabled scaffold keeps its legacy placeholder until selection. |
 | Live WhatsApp, model, sandbox, restore | Operator acceptance tests required; not established by this repository's CI |
 
 Version and model information ages quickly. Check the target release and advisories before installing; a newer version number alone does not establish compatibility or safety.
@@ -58,7 +80,7 @@ Version and model information ages quickly. Check the target release and advisor
 
 | Tier | Context | Starter capability |
 | --- | --- | --- |
-| T1 | Verified owner, private DM | GPT‑5.6 Sol; read approved private workspace; draft work and memory updates |
+| T1 | Verified owner, private DM | Selected plan model with read-only workspace access for drafting and memory proposals |
 | T2 | Explicitly admitted collaboration group | Same main model; tagged, reply-only analysis of supplied text/code |
 | T2A | One collaboration group with designated peers | [Human-led handoffs](skills/install-minisamantha/references/t2a.md), no automatic peer or tool admission |
 | T3 | Explicitly admitted ordinary group | Tagged questions, summaries, and drafting from that room's text |
@@ -97,13 +119,13 @@ Safe and idle is still a chatbot with a name. After the owner DM passes its test
 
 Before customer-data use, **run a use-case review with [samimiettinen/tekoalyasetus](https://github.com/samimiettinen/tekoalyasetus)** in the operator's approved environment, starting from a minimised system description rather than raw customer records. If the working language is Finnish, **use [samimiettinen/suomen-kieli](https://github.com/samimiettinen/suomen-kieli)** for drafting and final language review. These are recommended companion workflows, not automatically installed dependencies or compliance certification. See [how to use them](skills/install-minisamantha/references/deployment-review.md).
 
-Read the skill and runbook first. You need a separate standard OS account, Docker-compatible runtime, a model account with actual GPT‑5.6 Sol access, and a separate WhatsApp number if using that channel. Start with owner-only access, then one test group. A 16 GB Apple Silicon Mac mini is the baseline; no large local model is installed.
+Read the skill and runbook first. You need a separate standard OS account, Docker-compatible runtime, a verified monthly model plan, and a separate WhatsApp number if using that channel. Start with owner-only access, then one test group. A 16 GB Apple Silicon Mac mini is the baseline; no large local model is installed.
 
 Use an operator-controlled OpenClaw workspace to install this skill at `<operator-workspace>/skills/install-minisamantha/`. Copy the **whole** `skills/install-minisamantha` directory, not only `SKILL.md`. If the operator agent has a skill allowlist, explicitly add `install-minisamantha`. Do not install this operational skill into group-agent workspaces or broaden their permissions to run it. Ask the operator agent:
 
-> Use install-minisamantha to plan a fresh installation on a dedicated host. Inspect only until I approve the exact target profile and installation steps. Keep GPT‑5.6 Sol, exclude MemoriLabs, and fail closed for unknown groups.
+> Use install-minisamantha to plan a fresh installation on a dedicated host. Inspect only until I approve the exact target profile and installation steps. Check the selected monthly-plan model, exclude MemoriLabs, and fail closed for unknown groups.
 
-For **Claude Code**, this repository includes a project-local `/install-minisamantha` wrapper. Open the repository in Claude Code, review its workspace-trust prompt, and invoke the command explicitly. Claude Code is the supervised installer; OpenClaw remains the deployed gateway, and GPT‑5.6 Sol remains its brain. Do not use permission-bypass flags. The wrapper has been statically checked, not exercised in a live Claude Code session.
+For **Claude Code**, this repository includes a project-local `/install-minisamantha` wrapper. Open the repository in Claude Code, review its workspace-trust prompt, and invoke the command explicitly. Claude Code is the supervised installer; OpenClaw remains the deployed gateway, and the selected plan model answers messages. Do not use permission-bypass flags. The wrapper has been statically checked, not exercised in a live Claude Code session.
 
 For a manual installation, follow the [runbook](skills/install-minisamantha/references/install.md).
 
@@ -153,6 +175,10 @@ MiniSamanthan avulla voit ottaa OpenClaw-agentin käyttöön erillisellä Macill
 - **T4- ja T5-ryhmille** ei määritetä käyttöoikeuksia. Tarkista estot ennen käyttöönottoa.
 
 [YouTube-lukija](extensions/youtube-reader/README.md) hakee ensin tekstityksen. Se osaa etsiä aihetta tai aikaleimaa myös pitkästä videosta. Paikallinen puheentunnistus on valinnainen ja rajattu omistajan yksityiskeskusteluun.
+
+[Suomenkieliset ääniviestit](skills/whisper-medium-fi/README.md) tunnistaa omalla koneella toimiva Whisper Medium. Vastauksen lukee paikallinen puhesyntetisaattori. Puheesta ei veloiteta minuuttimaksua. Vastauksen laatiminen kuluttaa mallin käyttökiintiötä. Tarkista epäselvät nimet alkuperäisestä äänitteestä.
+
+Voit [asentaa MiniSamanthan ChatGPT:n opastuksella](#install-with-chatgpt). Valitse [GPT-6.2 Sol tai Claude Opus 5.5](skills/install-minisamantha/references/subscription.md) vain, jos käyttö OpenClawissa sisältyy kuukausitilaukseesi. Poista maksullinen lisäkäyttö käytöstä. Pidä kirjautumistiedot ja QR-koodit omalla koneella.
 
 Paketissa on asennusohje Claude Codelle ja OpenClawille, WhatsAppin tarkistustyökalu sekä kuusi työohjetta. Ohjeiden avulla voit esimerkiksi kokeilla uutta taitoa ja tarkistaa, mitä agentin kannattaa muistaa.
 

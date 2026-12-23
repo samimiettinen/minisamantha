@@ -10,7 +10,8 @@ import stat
 import sys
 import time
 
-from scaffold import build_config
+from scaffold import MODEL, build_config
+from starter_options import PLANS, PREFS, enable_voice, select_model
 
 STAGES = {
     # Channel enabled, direct messages, group messages
@@ -73,6 +74,21 @@ def check_policy(root, stage, require_pilot_room=False):
     require(isinstance(wa["allowFrom"], list), "invalid-owner-list")
     owner, = wa["allowFrom"]
     expected = build_config(root, owner, groups, cfg["gateway"]["port"])
+    primary = cfg["agents"]["defaults"]["model"]["primary"]
+    if primary != MODEL:
+        require(primary in PLANS.values(), "unexpected-plan-model")
+        provider = primary.split("/")[0]
+        order = cfg.get("auth", {}).get("order", {}).get(provider)
+        require(isinstance(order, list) and len(order) == 1 and isinstance(order[0], str)
+                and order[0].startswith(provider + ":") and not cfg.get("models")
+                and not cfg.get("env"), "plan-auth-order-or-provider-drift")
+        select_model(expected, primary)
+    if "tts" in cfg or "media" in cfg["tools"]:
+        enable_voice(expected, root)
+        require(equal(local_json(root / "voice/tts.json"), PREFS), "voice-preferences-drift")
+        require(equal(cfg.get("tts"), expected["tts"]), "voice-policy-drift")
+        require(equal(cfg["plugins"]["entries"]["tts-local-cli"], {"enabled": True}),
+                "local-speech-plugin-drift")
     enabled, dm_policy, group_policy = STAGES[stage]
     expected_wa = expected["channels"]["whatsapp"]
     expected_wa.update(enabled=enabled, dmPolicy=dm_policy, groupPolicy=group_policy)

@@ -17,7 +17,7 @@ The updated group template improves relevance, but does not implement gateway bo
 
 Earlier-image retrieval remains an optional separate design, not a starter capability. If later approved, require per-account/per-group scoping, sender/reply attribution, expiry, count/size bounds, canonical inbound paths, escaping-symlink rejection, and explicit ambiguity handling. Do not solve missing attachments by granting general filesystem access.
 
-For unattended operation, optional recovery should distinguish temporary network failure from logout/revocation, wait for network recovery, limit restart attempts, and preserve active work. Do not install a watchdog or scheduler automatically. The starter retains GPT‑5.6 Sol with no fallback despite broader availability choices in production Samantha.
+For unattended operation, optional recovery should distinguish temporary network failure from logout/revocation, wait for network recovery, limit restart attempts, and preserve active work. Do not install a watchdog or scheduler automatically. The starter retains the selected plan model with no fallback despite broader availability choices in production Samantha.
 
 ## Organisational and customer-data use
 
