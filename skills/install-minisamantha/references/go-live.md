@@ -10,6 +10,7 @@ OpenClaw / Node.js:       Model:             Plan paid by:
 ## It works
 
 - [ ] The owner's new private message got exactly one answer.
+- [ ] If a test room is open, one fresh mention got exactly one answer, and one message without a mention got silence. Repeat after changing the model.
 - [ ] The first job from the [job list](first-jobs.md) gave a usable result and an honest receipt.
 - [ ] The owner has read `CAPABILITIES.md` and agrees with it.
 - [ ] The [restart drill](always-on.md#3-restart-drill) passed. Result: unattended / needs a person, who is: ____
