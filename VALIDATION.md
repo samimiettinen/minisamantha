@@ -1,5 +1,16 @@
 # Kit validation
 
+## Review of an agent in real use, 1 January 2027
+
+Automated maintainer change based on `b51bda0`. One managed OpenClaw agent, not installed with this kit, was reviewed read-only with its operator. Exact results are private. The [review method](skills/install-minisamantha/references/existing-agent.md) separates this evidence from a fresh installation.
+
+| Check | Evidence |
+| --- | --- |
+| Seen in real use | WhatsApp linked and connected, gateway on loopback with a token, mentions required in every open room of the account in use, GPT-6.1 Sol selected, one scheduled job succeeded |
+| Changed in the kit | The health report now fails when the running gateway and the command line have different versions. Go-live and restart pages ask for a firewall, key-only remote login, a backup away from the computer and comparison of start times. |
+| NOT RUN, real use | Denied people, separation between chats, message delivery, restart drill, restore, emergency stop |
+| NOT RUN, fresh installation | Everything in the two lists above that needs a phone, a model answer, a sandbox or a restart |
+
 ## Default model and YouTube summaries, 1 January 2027
 
 Maintainer change based on `407a909`. `configure.py` now selects GPT-6.1 Sol when no model is named. Login, catalogue and billing checks are unchanged, and a new profile still has no verified model until they pass.

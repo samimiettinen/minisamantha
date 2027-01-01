@@ -1,5 +1,7 @@
 # Run an agent for someone else
 
+Taking over an agent that is already in use? Start with the [read-only review](existing-agent.md).
+
 Use this when one person looks after the computer (the **operator**) and another person uses the agent (the **owner**). The example below is fictional: Alex operates, and Robin, who runs a small design studio, is the owner.
 
 ## The rule
@@ -69,7 +71,7 @@ Never use one customer's text, examples or names in another customer's jobs or i
 python3 scripts/health_report.py --backup-dir /path/to/backups
 ```
 
-It shows whether the settings still match the starter, the gateway and WhatsApp are connected, the last scheduled jobs worked, and how old the newest backup is. It prints no names, numbers, messages or job names, so the owner can send it to the operator. It sends nothing by itself. `FAIL` means someone should look. It does not replace a fresh test message from the owner's phone.
+It shows whether the settings still match the starter, the running gateway and the command line are the same version, WhatsApp is connected, the last scheduled jobs worked, and how old the newest backup is. It prints no names, numbers, messages or job names, so the owner can send it to the operator. It sends nothing by itself. `FAIL` means someone should look. It does not replace a fresh test message from the owner's phone.
 
 ## Faults
 

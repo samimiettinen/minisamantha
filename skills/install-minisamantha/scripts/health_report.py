@@ -44,9 +44,13 @@ def report(root, backups=None, run=cli, now=None):
 
     def gateway():
         data = parse(run("gateway", "status", "--require-rpc", "--json"))
-        version = str(data["rpc"].get("version", ""))
-        ok = data["rpc"]["ok"] is True
-        return "PASS" if ok else "FAIL", version if re.fullmatch(r"[0-9.]{1,20}", version) else "version unknown"
+        running, command = (str(data[k].get("version", "")) for k in ("rpc", "cli"))
+        if not all(re.fullmatch(r"[0-9.]{1,20}", v) for v in (running, command)):
+            return "FAIL", "version unknown"
+        if running != command:
+            # An older command can be refused when it has to stop or restart a newer gateway.
+            return "FAIL", f"running {running}, command line {command}"
+        return "PASS" if data["rpc"]["ok"] is True else "FAIL", running
 
     def whatsapp():
         if found.get("stage") == "closed":

@@ -69,6 +69,8 @@ Run the drill before daily use, after every OpenClaw, Node.js or system update, 
 | **PASS, needs a person** | The same, but someone had to unlock the disk or sign in. Name that person in the handover. |
 | **FAIL** | No answer, two answers, an answer to the other person, or someone had to open a terminal. Keep the agent out of daily use. |
 
+A gateway that is running now does not prove this drill. Compare its start time with the computer's: if it started hours later, someone or something else started it.
+
 Then test a power cut once in a planned window: shut down normally, switch the power off and on at the wall, and repeat steps 2 to 5. Do not pull the plug from a running computer for this test.
 
 ## 4. If it does not come back

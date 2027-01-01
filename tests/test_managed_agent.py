@@ -134,11 +134,11 @@ class CardTests(Base):
 
 
 class HealthTests(Base):
-    def outputs(self, connected=True, job="ok", rpc=True):
+    def outputs(self, connected=True, job="ok", rpc=True, command="2026.12.26"):
         now = int(time.time() * 1000)
         account = {"accountId": "default", "running": True, "connected": connected}
         replies = {
-            "gateway": {"rpc": {"ok": rpc, "version": "2026.12.26"}},
+            "gateway": {"rpc": {"ok": rpc, "version": "2026.12.26"}, "cli": {"version": command}},
             "channels": {"ts": now, "channelDefaultAccountId": {"whatsapp": "default"},
                          "channelAccounts": {"whatsapp": [account]},
                          "channels": {"whatsapp": {**account, "linked": True, "configured": True,
@@ -166,6 +166,8 @@ class HealthTests(Base):
         self.assertEqual(self.rows(connected=False)["WhatsApp"], "FAIL")
         self.assertEqual(self.rows(job="error")["Scheduled jobs"], "FAIL")
         self.assertEqual(self.rows(rpc=False)["Gateway"], "FAIL")
+        self.assertEqual(self.rows(command="2026.12.18")["Gateway"], "FAIL")
+        self.assertEqual(self.rows(command="secret")["Gateway"], "FAIL")
         (self.root / "workspaces/owner/sources/calendar.md").write_text("# x\n\nUNAVAILABLE: source-unreachable.")
         self.assertEqual(self.rows()["Calendar and market copies"], "FAIL")
         self.change(lambda c: c["tools"]["allow"].append("exec"))
