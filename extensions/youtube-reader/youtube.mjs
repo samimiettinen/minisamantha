@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { access } from './access.mjs';
 import { audioSource, speechToolsAvailable, transcribeWindow } from './audio.mjs';
 import { execFile } from 'node:child_process';
@@ -41,10 +42,7 @@ export function normalizeYouTubeUrl(raw) {
       : u.pathname === '/watch'
         ? u.searchParams.get('v')
         : /^\/(shorts|live|embed)\/([A-Za-z0-9_-]{11})\/?$/.exec(u.pathname)?.[2];
-  if (
-    !/^[A-Za-z0-9_-]{11}$/.test(id ?? '') ||
-    raw.split(/[?#]/)[0].slice(raw.indexOf('/', 8)) !== u.pathname
-  )
+  if (!/^[A-Za-z0-9_-]{11}$/.test(id ?? '') || raw.split(/[?#]/)[0].slice(raw.indexOf('/', 8)) !== u.pathname)
     throw new Error('A single video ID is required.');
   return { id, url: `https://www.youtube.com/watch?v=${id}` };
 }
@@ -301,6 +299,8 @@ export function renderTranscript(record, selection = {}) {
       ],
       details: {
         ...record.details,
+        revision: createHash('sha256').update(text).digest('hex'),
+        duration: metadata.duration,
         ...timing,
         totalCharacters: text.length,
         characterCount: end - start,
@@ -376,9 +376,7 @@ async function speechPage(state, url, current, options, selection, transcribe) {
       } catch {
         current();
         throw Error(
-          'Public audio transcription failed at ' +
-            state.covered +
-            ' seconds. Full coverage is unavailable.',
+          'Public audio transcription failed at ' + state.covered + ' seconds. Full coverage is unavailable.',
         );
       }
       current();
@@ -621,6 +619,28 @@ async function extractWithYtDlp(url, current, signal, deps = {}) {
   }
 }
 
+// Some model transports forward only content. Add the final cursor after speech
+// windows and size caps have settled. Never parse control fields out of captions.
+function withCursor(result) {
+  const d = result.details;
+  const cursor = {
+    status: d.status,
+    source: d.source,
+    offset: d.offset ?? null,
+    characterCount: d.characterCount ?? 0,
+    nextOffset: d.nextOffset ?? null,
+    totalCharacters: d.totalCharacters ?? null,
+    revision: d.revision ?? null,
+    sourceTruncated: d.truncated === true,
+    firstSeconds: d.firstSeconds ?? null,
+    lastSeconds: d.lastSeconds ?? null,
+    coveredSeconds: d.coveredSeconds ?? null,
+    audioDurationSeconds: d.audioDurationSeconds ?? null,
+  };
+  result.content[0].text = 'YOUTUBE_PAGE ' + JSON.stringify(cursor) + '\n' + result.content[0].text;
+  return result;
+}
+
 export function createTool(ctx, deps = {}) {
   const current = (signal) => {
     signal?.throwIfAborted();
@@ -650,21 +670,15 @@ export function createTool(ctx, deps = {}) {
         },
         query: {
           type: 'string',
-          maxLength: 120,
-          description:
-            'Literal topic to locate within the transcript, e.g. PHP. Not a shell or regular expression.',
+          description: 'Literal topic, 1–120 characters. Omit for a full summary.',
         },
         offset: {
           type: 'integer',
-          minimum: 0,
-          maximum: MAX_TEXT,
-          description: 'Next transcript character offset from a previous result.',
+          description: 'Start a full summary at 0. Continue with the exact nextOffset (up to 1500000).',
         },
         startSeconds: {
           type: 'number',
-          minimum: 0,
-          maximum: 86400,
-          description: 'Read from this video timestamp; omit offset when using this.',
+          description: 'Video time in seconds (0–86400). Omit offset when using this.',
         },
       },
     },
@@ -673,9 +687,7 @@ export function createTool(ctx, deps = {}) {
       if (
         !params ||
         (params.transcribe !== undefined && typeof params.transcribe !== 'boolean') ||
-        Object.keys(params).some(
-          (k) => !['url', 'query', 'offset', 'startSeconds', 'transcribe'].includes(k),
-        )
+        Object.keys(params).some((k) => !['url', 'query', 'offset', 'startSeconds', 'transcribe'].includes(k))
       )
         throw new Error('Only a public video URL and transcript selection are accepted.');
       const { url } = normalizeYouTubeUrl(params.url);
@@ -689,7 +701,7 @@ export function createTool(ctx, deps = {}) {
       };
       const result = await extractWithYtDlp(url, recheck, signal, { ...deps, selection, scope, audio });
       recheck();
-      return result;
+      return withCursor(result);
     },
   };
 }

@@ -14,5 +14,7 @@ class ReaderTests(unittest.TestCase):
             if os.environ.get("GITHUB_ACTIONS"):
                 self.fail("Node is required in CI")
             self.skipTest("Install Node to exercise the optional video reader")
-        root = Path(__file__).resolve().parents[1] / "extensions/youtube-reader"
-        subprocess.run([node, "--test", "test.mjs"], cwd=root, check=True, timeout=60)
+        root = Path(__file__).resolve().parents[1] / "extensions"
+        for reader in ("youtube-reader", "neuvottelija-reader", "scoped-readers"):
+            with self.subTest(reader=reader):
+                subprocess.run([node, "--test", "test.mjs"], cwd=root / reader, check=True, timeout=60)

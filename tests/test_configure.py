@@ -95,6 +95,32 @@ class ConfigTests(unittest.TestCase):
         with self.assertRaises(Refused):
             check_policy(self.root, "closed")
 
+    def test_medium_routes_and_effort_drift(self):
+        self.assertEqual(setup.PLANS["sol"], "openai/gpt-6.2-sol")
+        self.assertEqual(setup.PLANS["sol61"], "openai/gpt-6.1-sol")
+        self.assertEqual(OPUS, "anthropic/claude-opus-5-5")
+        for model in (setup.PLANS["sol61"], OPUS, SOL):
+            with self.subTest(model=model):
+                self.path.write_bytes(self.original)
+                setup.commission(self.root, model, apply=True, confirmed=True)
+                cfg = local_json(self.path)
+                defaults = cfg["agents"]["defaults"]
+                self.assertEqual(defaults["thinkingDefault"], "medium")
+                for agent in [defaults, *cfg["agents"]["entries"].values()]:
+                    self.assertEqual(agent["model"], {"primary": model, "fallbacks": []})
+                    self.assertEqual(agent["utilityModel"], model)
+                defaults["thinkingDefault"] = "high"
+                self.path.write_text(json.dumps(cfg))
+                with self.assertRaises(Refused):
+                    check_policy(self.root, "closed")
+                del defaults["thinkingDefault"]
+                self.path.write_text(json.dumps(cfg))
+                if model == setup.PLANS["sol61"]:
+                    with self.assertRaises(Refused):
+                        check_policy(self.root, "closed")
+                else:
+                    self.assertEqual(check_policy(self.root, "closed"), OWNER)
+
     def test_unpinned_auth_order_is_drift(self):
         setup.commission(self.root, SOL, apply=True, confirmed=True)
         cfg = local_json(self.path)

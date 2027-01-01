@@ -4,7 +4,7 @@ Build an OpenClaw agent on a **dedicated Mac, Linux computer or Windows PC with 
 
 [Install with ChatGPT](#install-with-chatgpt) · [Choose an included model](skills/install-minisamantha/references/subscription.md) · [Finnish WhatsApp voice](skills/whisper-medium-fi/README.md) · [Claude Code or manual setup](skills/install-minisamantha/references/install.md)
 
-Choose **GPT-6.2 Sol** or **Claude Opus 5.5** only when the exact account and OpenClaw route are covered by your monthly plan. [Preview the selection](skills/install-minisamantha/references/subscription.md) before applying it. The installer refuses mixed API-key credentials and missing model inventory. You verify the billing terms and disable overages. No automatic switch to a paid model.
+Start with **GPT-6.1 Sol** or **Claude Opus 5.5** at **medium** effort only when the exact account and OpenClaw route are covered by your monthly plan. [Preview the selection](skills/install-minisamantha/references/subscription.md) before applying it. The installer refuses mixed API-key credentials and missing model inventory. You verify the billing terms and disable overages. No automatic switch to a paid model.
 
 **[T2A offline demo](skills/install-minisamantha/references/t2a.md)** · Try one human-approved handoff locally. Peer requests over WhatsApp stay off. They require a separate gateway integration and a live acceptance test.
 
@@ -14,7 +14,7 @@ Choose **GPT-6.2 Sol** or **Claude Opus 5.5** only when the exact account and Op
 2. In ChatGPT with local project access, select this checkout. In a browser-only chat, share the [public repository](https://github.com/samimiettinen/minisamantha) and run the reviewed commands yourself on the separate host. Share only redacted pass/fail summaries. Keep the WhatsApp QR, phone numbers, OAuth prompts, passwords, private glossary and account details on the machine.
 3. Paste this request. Choose your plan before the first online turn.
 
-> Guide me through installing MiniSamantha on a separate computer. Read README.md and skills/install-minisamantha/SKILL.md at this revision. First identify my OS, service login and empty target profile. Give me one step and its expected result at a time. Start with the host check and offline tests. Ask before installing or linking anything. Keep the gateway stopped and WhatsApp closed. Help me check GPT-6.2 Sol or Claude Opus 5.5 against my monthly subscription. Stop if API billing or overages are possible. Ask whether I want local Finnish voice. Verify it with the synthetic test. Let me do sign-in and QR linking myself. Test one owner DM before any room. Finish with rollback instructions and a list of untested items.
+> Guide me through installing MiniSamantha on a separate computer. Read README.md and skills/install-minisamantha/SKILL.md at this revision. First identify my OS, service login and empty target profile. Give me one step and its expected result at a time. Start with the host check and offline tests. Ask before installing or linking anything. Keep the gateway stopped and WhatsApp closed. Help me check GPT-6.1 Sol or Claude Opus 5.5 against my monthly subscription. Stop if API billing or overages are possible. Ask whether I want local Finnish voice. Verify it with the synthetic test. Let me do sign-in and QR linking myself. Test one owner DM before any room. Finish with rollback instructions and a list of untested items.
 
 Run this first from the repository root on the target machine. It makes no installation changes.
 
@@ -35,11 +35,12 @@ For difficult names, compare timestamps, raw words and glossary suggestions sepa
 3. [Link WhatsApp and test both allowed and denied messages](skills/install-minisamantha/references/whatsapp.md). Stop at owner-only access if any group test fails.
 4. [Add memory and skills one at a time](skills/install-minisamantha/references/capabilities.md). Keep a record of what you enabled and how to undo it.
 
-## Try two common tasks offline
+## Try the included tools offline
 
 | Task | Start here | Default |
 | --- | --- | --- |
 | Compare two drafts against fixed criteria | [T2A offline rehearsal](skills/install-minisamantha/references/t2a.md) | Count simulated model calls and replies for a valid request, a quote, a replay and two cancellations. Live WhatsApp handoffs require a gateway integration and a separate test. |
+| Find an episode, guest or timestamp in the public Neuvottelija archive | [Reader setup](extensions/neuvottelija-reader/README.md) · [Agent instructions](extensions/neuvottelija-reader/skills/neuvottelija-archive/SKILL.md) | Synthetic offline tests. Public MCP access is an optional owner-only extension. |
 | Find evidence in a long YouTube video | [Reader setup](extensions/youtube-reader/README.md) · [Agent instructions](extensions/youtube-reader/skills/youtube-transcript/SKILL.md) | Read captions first. Human room grants and private local transcription are separate opt-ins. |
 
 From the repository root, use Python 3.10+ and a supported Node version. These commands do not connect to WhatsApp, YouTube or a model.
@@ -59,7 +60,7 @@ python3 -B -m unittest discover -s tests -v
 | OpenClaw 2026.10.2 | Local CLI version and channel-login help inspected on 2026-10-12; no full deployment compatibility test |
 | OpenClaw 2026.10.6 / Node 24.22.1 | Disposable owner/T2/T3 scaffold accepted by the real CLI on 2026-10-22; file SecretRef resolved; Doctor/audit warnings reviewed. No running gateway tested |
 | OpenClaw 2026.12.18, Node 24/26 | Reviewed release and plugin interfaces. Verify the actual host, plugin, linked phone, gateway process and sandbox. |
-| `openai/gpt-6.2-sol` or `anthropic/claude-opus-5-5` | Choose one verified subscription route before starting. The disabled scaffold keeps its legacy placeholder until selection. |
+| `openai/gpt-6.1-sol` or `anthropic/claude-opus-5-5` | Choose one verified subscription route before starting. The disabled scaffold keeps its legacy placeholder until selection. |
 | Live WhatsApp, model, sandbox, restore | Operator acceptance tests required; not established by this repository's CI |
 
 Version and model information ages quickly. Check the target release and advisories before installing; a newer version number alone does not establish compatibility or safety.
@@ -70,6 +71,7 @@ Version and model information ages quickly. Check the target release and advisor
 - [Installation runbook](skills/install-minisamantha/references/install.md): prerequisites, model login, WhatsApp, backups, and restart recovery.
 - [T1–T5 policy](skills/install-minisamantha/references/security.md): enforced controls versus behavioral instructions.
 - [Memory without MemoriLabs](skills/install-minisamantha/references/memory.md): transcripts, source-backed wiki, a small file graph, and portable records.
+- [Scoped readers](extensions/scoped-readers/README.md): optional image and UTF-8 attachment reading, public articles and sequential YouTube checks. Each requires separate route and tool approval.
 - [Recommended extensions](skills/install-minisamantha/references/recommended-extensions.md): transcript-first YouTube reading and Lossless Claw context management, with scoped rollout and tests.
 - [Security maintenance](skills/install-minisamantha/references/security-maintenance.md): patched runtimes, dependency exposure, bounded approvals, and update/restore checks.
 - [Optional local compatibility check](skills/install-minisamantha/references/local-check.md): exercise your installed CLI on a disposable starter and read `PASS`, `WARN`, `FAIL`, and `NOT RUN` results.
@@ -93,9 +95,9 @@ These are **security contexts, not rankings of people**. A familiar person in a 
 
 Production groups stay disabled until strict-tag ingress tests pass, including no model call on quote/reply-only activation. A prompt instruction is not that filter, and this kit ships no ingress patch. Owner-only DMs can be deployed separately after their own acceptance tests pass.
 
-The starter has no autonomous file writes, shell, web fetching, MCP servers, or cross-session tools. The operator maintains memory from proposed patches. A later read-only public-research extension is described, but is **not enabled**. Replies to an admitted request are the only routine external output. A human publishes drafts elsewhere.
+The starter has no autonomous file writes, shell, web fetching, MCP servers, or cross-session tools. The operator maintains memory from proposed patches. The optional readers stay disabled until a separate operator review. Replies to an admitted request are the only routine external output. A human publishes drafts elsewhere.
 
-Test [YouTube reading](extensions/youtube-reader/README.md) in T1 first. Keep context management separate. Lossless Claw is optional and must never pool private and group history. See the [extension guide](skills/install-minisamantha/references/recommended-extensions.md).
+Check [the same video with both models](extensions/youtube-reader/README.md#compare-models) before switching. Test [YouTube reading](extensions/youtube-reader/README.md) in T1 first. Keep context management separate. Lossless Claw is optional and must never pool private and group history. See the [extension guide](skills/install-minisamantha/references/recommended-extensions.md).
 
 ## Seven rules, and where the kit implements them
 
@@ -180,7 +182,9 @@ MiniSamanthan [asennusohje](skills/install-minisamantha/references/install.md) j
 
 [Suomenkieliset ääniviestit](skills/whisper-medium-fi/README.md) tunnistaa omalla koneella toimiva Whisper Medium. Vastauksen lukee paikallinen puhesyntetisaattori. Puheesta ei veloiteta minuuttimaksua. Vastauksen laatiminen kuluttaa mallin käyttökiintiötä. Tarkista epäselvät nimet alkuperäisestä äänitteestä.
 
-Voit [asentaa MiniSamanthan ChatGPT:n opastuksella](#install-with-chatgpt). Valitse [GPT-6.2 Sol tai Claude Opus 5.5](skills/install-minisamantha/references/subscription.md) vain, jos käyttö OpenClawissa sisältyy kuukausitilaukseesi. Poista maksullinen lisäkäyttö käytöstä. Pidä kirjautumistiedot ja QR-koodit omalla koneella.
+[Neuvottelija-lukija](extensions/neuvottelija-reader/README.md) hakee vieraita, artikkeleita, jaksoja ja aikaleimattuja puheenvuoroja julkisesta arkistosta. Omistaja voi ottaa sen käyttöön erikseen. Mallin ensisijainen valinta on `--model sol61`, vaihtoehto `--model opus`. Molemmissa päättelytaso on `medium`. Vanha `--model sol` valitsee edelleen GPT-6.2 Solin.
+
+Voit [asentaa MiniSamanthan ChatGPT:n opastuksella](#install-with-chatgpt). Valitse [GPT-6.1 Sol tai Claude Opus 5.5](skills/install-minisamantha/references/subscription.md) vain, jos käyttö OpenClawissa sisältyy kuukausitilaukseesi. Poista maksullinen lisäkäyttö käytöstä. Pidä kirjautumistiedot ja QR-koodit omalla koneella.
 
 Paketissa on asennusohje Claude Codelle ja OpenClawille, WhatsAppin tarkistustyökalu sekä kuusi työohjetta. Ohjeiden avulla voit esimerkiksi kokeilla uutta taitoa ja tarkistaa, mitä agentin kannattaa muistaa.
 

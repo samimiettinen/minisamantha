@@ -31,7 +31,7 @@ Tests use synthetic tool contexts, provider responses, timed subtitles and two s
 
 1. Complete [owner-only WhatsApp acceptance](../../skills/install-minisamantha/references/whatsapp.md). Keep groups closed. Use a standard service login on a dedicated Mac, Linux host or Linux filesystem in WSL2. Store the reviewed extension at a permanent local path outside any model workspace. Back up the entire profile privately.
 2. Install and verify reviewed releases of `@steipete/summarize` and `yt-dlp`. Put executable files or symlinks called `summarize` and `yt-dlp` in `~/Dev/youtube-reader/bin/` under the service login. Check both versions privately, plus Node resolution in the gateway environment. Review upstream checksums and test the flags in [youtube.mjs](youtube.mjs) on every upgrade.
-3. Inspect [activate.mjs](activate.mjs) and run it only on a fresh starter with one named owner profile, from this extension directory. Replace `PROFILE` with the actual name. This changes configuration. The installer checks the starter limits, saves a private config backup, links the plugin, updates the owner tool and skill lists, and enables a direct-message receipt. It removes the blanket plugin denial while keeping the exact tool allowlists. Check the effective policy before restart.
+3. Keep the checkout together. Inspect [activate.mjs](activate.mjs) and the [shared activation helper](../activate-owner.mjs) and run it only on a fresh starter with one named owner profile, from this extension directory. Replace `PROFILE` with the actual name. This changes configuration. The installer checks the starter limits, saves a private config backup, links the plugin, updates the owner tool and skill lists, and enables a direct-message receipt. It preserves the optional [public archive](../neuvottelija-reader/README.md) if already enabled. It removes the blanket plugin denial while keeping the exact tool allowlists. Check the effective policy before restart.
 
 ```sh
 node activate.mjs PROFILE
@@ -74,3 +74,16 @@ If no captions are available, the fallback selects a completed public recording 
 ## Restore
 
 Disable the plugin, stop the test listener, and restore the saved profile and matching extension version under the same service login. Remove a new plugin link through the supported CLI if necessary. Validate the configuration, inspect effective tools, restart only the intended gateway and repeat the original owner/denial checks. Clear outstanding audio work by restarting that gateway. Keep logs, URLs, credentials and real transcripts out of Git.
+
+## Compare models
+
+The extractor reads captions. The selected model writes the summary. Use the same public recording, language and initial prompt for both models, in separate approved profiles with fresh sessions. Verify the served model ID and medium effort for each run. Keep the optional local speech fallback off for this comparison.
+
+> Tiivistä tämä julkinen video viiteen kohtaan. Anna aikaleimat alusta, keskeltä ja lopusta. Mainitse mahdollinen loppupuolen korjaus ja kerro, jos lähteestä jäi jotakin lukematta. VIDEO_URL
+
+1. Replace VIDEO_URL with a single approved HTTPS link. First check a short captioned recording, then one requiring several pages. Establish reference times and claims independently.
+2. Check the actual model's available tools and successful calls, including the final page. A catalogue entry, a reaction or a preview alone is insufficient. Verify the original URL and every returned cursor. The first line of the text result carries a JSON cursor even when the provider omits host-side details.
+3. Score each claim against the captions. Look for an accurate late correction, evidence across the recording, working time links and honest coverage. Recheck with metadata only, a truncated source and a revoked grant. Reject invented speech, cross-room access or claims of having watched the frames.
+4. Save only model, effort, version, call count, coverage, elapsed time and verdict. Keep live logs private. Revert to the previously accepted setup if the comparison fails.
+
+The offline suite simulates eight pages including a late correction. For an optional **serialization** check with an already reviewed local `@earendil-works/pi-ai` 1.10.0 installation, run `node scripts/check_reader_adapters.mjs /absolute/path/to/pi-ai` from the repository root. This checks both tool definitions and a synthetic result with the Anthropic Messages and OpenAI Responses adapters. The script stops before network I/O. It cannot evaluate a model's summary or prove account eligibility.
