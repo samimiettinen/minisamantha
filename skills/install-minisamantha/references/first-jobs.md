@@ -22,10 +22,13 @@ The scaffold copies these into the owner workspace at `playbooks/` with private 
 | [challenge-memo](../assets/playbooks/challenge-memo.md) | Board or investment decision prep | One-page devil's advocate memo | Owner takes it into the meeting |
 | [newsletter-draft](../assets/playbooks/newsletter-draft.md) | Newsletter, article, or post from transcripts | Draft with source map and checklist | Owner edits and publishes |
 | [research-note](../assets/playbooks/research-note.md) | Short research note or market map | Answer-first note with sourced table | Owner decides where it goes |
+| [find-compare-draft](../assets/playbooks/find-compare-draft.md) | Choosing between offers, products or dates | Comparison, recommendation and an unsent message | Owner checks and sends it |
+| [calendar-brief](../assets/playbooks/calendar-brief.md) | What is ahead today or this week | Short list with clashes and preparation | Owner changes the calendar |
+| [market-note](../assets/playbooks/market-note.md) | Monday market note | Five dated points with links | Owner checks the links |
 | [memory-review](../assets/playbooks/memory-review.md) | Change or retire a decision | Proposed index change with dated evidence | Owner approves and operator applies |
 | [skill-review](../assets/playbooks/skill-review.md) | Assess an unmet need | One bounded trial with denial and rollback checks | Operator evaluates locally |
 
-All six jobs produce drafts for the owner. See [memory and capability development](capabilities.md) for worked examples.
+All nine jobs produce drafts for the owner. The calendar and market jobs need [the optional source copies](calendar-and-market.md). Each job ends with a three-line receipt: done, not done, needs you. See [memory and capability development](capabilities.md) for worked examples.
 
 To trigger a playbook, name it or describe the job: "Tee kysymyspatteri huomisen vieraan kanssa, alla hänen kirjansa johdanto." The agent reads the matching playbook and follows its output format.
 
@@ -43,7 +46,7 @@ Group agents have no tools, so they cannot read playbooks. They can still do ord
 
 For a recurring group job, such as agreeing questions with a guest in a dedicated room, the operator can add a short job note to **that room's** `AGENTS.md`. Keep it under ten lines, describe the output format only, and rerun that room's isolation tests. Do not copy owner memory, playbooks with private context, or other rooms' material into it.
 
-Adding a guest as an authorized sender is a roster change, not a room setting. In the starter, `groupAllowFrom` applies to every admitted room: a guest admitted for one room can tag MiniSamantha in all of them. Use a dedicated deployment for guest rooms, a verified per-room sender control in your release, or let the owner relay the guest's questions. See the [runbook](install.md#6-connect-the-channel-in-two-stages).
+Adding a guest as an authorized sender is a roster change, not a room setting. In the starter, `groupAllowFrom` applies to every admitted room: a guest admitted for one room can tag MiniSamantha in all of them. Use a dedicated deployment for guest rooms, a verified per-room sender control in your release, or let the owner relay the guest's questions. See the [runbook](install.md#6-connect-whatsapp-in-stages).
 
 ## Weekly quality review
 
@@ -58,4 +61,4 @@ Record the result in the owner workspace's `records/` as an operator note. Fix r
 
 ## Not first jobs
 
-Email, publishing, scheduling, trading, client or deal material, browsing with personal sign-ins, and image or voice generation are outside the starter. Some are reasonable later, each as a separately reviewed extension. Customer-data use also needs the organisational review in [deployment-review.md](deployment-review.md).
+Email, publishing, changing a calendar, trading, client or deal material, browsing with personal sign-ins, and image or voice generation are outside the starter. Some are reasonable later, each as a separately reviewed extension. Customer-data use also needs the organisational review in [deployment-review.md](deployment-review.md).

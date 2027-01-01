@@ -167,6 +167,8 @@ def main():
     parser.add_argument("--openclaw", default=shutil.which("openclaw"), help="Installed npm-style OpenClaw JavaScript entry point")
     parser.add_argument("--scratch-dir", type=Path, help="Existing parent for disposable files")
     parser.add_argument("--json", action="store_true", help="Print the bounded JSON report")
+    parser.add_argument("--allow-finding", action="append", default=[], metavar="ID",
+                        help="For automated tests: exit 0 when every warning carries one of these reviewed IDs")
     args = parser.parse_args()
     if not args.node or not args.openclaw:
         parser.exit(2, "Install reviewed Node/OpenClaw first, or select them with --node and --openclaw. Nothing was installed.\n")
@@ -186,7 +188,10 @@ def main():
                 print("  " + finding_id)
         print("Review warnings using references/local-check.md; do not relax controls to clear them.")
         print("This did not test a running gateway, messages, Docker containment, or restore.")
-    return 0 if report["result"] == "PASS" else 1
+    warnings = [c for c in report["checks"] if c["status"] == "WARN"]
+    reviewed = report["result"] == "REVIEW" and all(
+        c.get("finding_ids") and set(c["finding_ids"]) <= set(args.allow_finding) for c in warnings)
+    return 0 if report["result"] == "PASS" or reviewed else 1
 
 
 if __name__ == "__main__":

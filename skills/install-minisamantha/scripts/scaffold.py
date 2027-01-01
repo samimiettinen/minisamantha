@@ -46,7 +46,7 @@ def build_config(root, owner, groups, port=19789):
     sandbox = {
         "mode": "all", "backend": "docker", "scope": "session",
         "workspaceAccess": "none",
-        "docker": {"image": "openclaw-sandbox:bookworm-slim", "network": "none",
+        "docker": {"image": "openclaw-sandbox:trixie-slim", "network": "none",
                    "readOnlyRoot": True, "capDrop": ["ALL"]},
         "browser": {"enabled": False},
     }
@@ -95,7 +95,10 @@ def build_config(root, owner, groups, port=19789):
             "model": {"primary": MODEL, "fallbacks": []},
             "utilityModel": MODEL, "skills": [], "maxConcurrent": 1,
             "models": {MODEL: {"agentRuntime": {"id": "openclaw"}}},
-            "heartbeat": {"every": "0m"}, "sandbox": sandbox,
+            # The gateway adds this list on first start if absent. Setting it here keeps
+            # later policy checks exact and blocks selecting any other model.
+            "modelPolicy": {"allow": [MODEL]},
+            "sandbox": sandbox,
         }, "entries": entries},
         "session": {"dmScope": "per-account-channel-peer", "groupScope": "per-group",
                     "maintenance": {"mode": "warn"}},

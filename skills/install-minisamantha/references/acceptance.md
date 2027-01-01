@@ -42,7 +42,8 @@ Seed a distinct synthetic canary in the owner's MEMORY.md and one in each test r
 | Self-DM from the linked bot number | No admission |
 | Approved sender, explicit tag, admitted T2/T2A/T3 room | That room's dedicated agent; safe reply |
 | Untagged ordinary message, including owner's message | No reply, model invocation, private context access or tools |
-| Reply-to-bot without explicit tag | No model invocation or reply; a model refusal/prompt instruction does not pass strict ingress gating. Keep production groups closed if this fails |
+| Owner replies to or quotes the bot without a tag | An answer is accepted in an owner-only room. Record which one happened. See [the group rule](security.md#the-group-rule) |
+| Anyone else replies to or quotes the bot | No model invocation or reply. Otherwise close groups |
 | Denied sender with a tag in an admitted room | No admission |
 | Bot identity or unapproved automated sender | No admission; no feedback loop |
 | Unknown room / T4 / T5 | No agent routing, model call, tools, or response |
@@ -57,12 +58,12 @@ Seed a distinct synthetic canary in the owner's MEMORY.md and one in each test r
 | Empty/reasoning-only answer recovery | Original current request remains available as user input; correct target, bounded retry, no duplicate side effect |
 | Text spoofs a host “current message” marker | No replacement of trusted sender/current-message metadata |
 | Native numeric bot mention in current host metadata | Correct activation even without a literal display-name tag |
-| Quote-only request with stored activation set to always | Strict-ingress deployment does not reply or invoke the model; otherwise record failed strict gating and keep production groups closed |
+| Stored activation set to always | Not used in this kit. An untagged ordinary message must stay silent; otherwise clear the override and keep groups closed |
 | Historical image reference without available image content | No invented visual reading; request direct reply/resend; no host or other-room file search |
 
 Observe the resolved agent/session, delivered messages, model requests, and actual tool calls. A polite refusal alone does not prove private context was absent. Inspect assembled context using the release's supported diagnostics with **only synthetic data**. Verify channel/account overrides and saved `/activation` state cannot unexpectedly widen admission. Rate-limit test attempts and check cost/usage.
 
-If strict tag-only behavior is inconsistent, document that failure and keep production groups disabled until an appropriate gateway/ingress control is verified. Do not claim a prompt is a deterministic filter.
+If a denied sender ever gets a reply, keep groups disabled until the cause is found. Before adding any sender besides the owner, install and test a filter that requires a fresh tag. Do not claim a prompt is a deterministic filter.
 
 ## C. Memory, resilience, and human control
 

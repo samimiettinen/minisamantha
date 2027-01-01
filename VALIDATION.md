@@ -1,5 +1,25 @@
 # Kit validation
 
+## Real OpenClaw starts and managed operation, 1 January 2027
+
+Automated maintainer review based on `7be278f`. Earlier tests simulated OpenClaw and missed four faults that stopped a real installation. All four are fixed.
+
+| Fault found with the real program | Fix |
+| --- | --- |
+| OpenClaw 2026.12.18 and 2026.12.26 rejected the generated profile because of the removed `heartbeat` setting | Setting removed |
+| The profile named a sandbox image, `bookworm-slim`, that these releases no longer build. Found by reading the release's build script | Changed to `trixie-slim` |
+| The first gateway start adds `modelPolicy` to the profile, after which the kit's own policy check stopped every installation | The scaffold sets it, limited to the selected model |
+| The guide required a linked phone before it allowed the QR login | The status check now runs after the scan |
+
+| Check | Evidence |
+| --- | --- |
+| Real CLI, 2026.12.18 and 2026.12.26, Node.js 26.15.1 on Linux | Profile valid, credential reference resolved, no Doctor findings, audit 0 critical and one expected warning |
+| Real gateway, both releases | Closed starter started on loopback, policy check still passed, one scheduled command ran. Repeated in [CI](.github/workflows/test.yml) by [this check](tests/real_gateway_check.py) |
+| Calendar and market copies | Synthetic calendar with repeating, all-day, private and cancelled events; redirects, private addresses, oversized and unsafe input. On 2026.12.26, a real scheduled job fetched one public Atom feed. |
+| Monday note schedule | 2026.12.26 with its WhatsApp plugin accepted the job and resolved delivery to the synthetic owner. It was never run: no model and no phone. |
+| Job description releases, capability card, health report | Synthetic Git releases, approval mismatch, rollback, and a check that the report holds no names, numbers or job names. The health report also read a real 2026.12.26 gateway. |
+| NOT RUN | Linked phone, model turn, Docker sandbox and image build, service installation, restart drill, real private calendar, backup restore, billing on a real account, independent review |
+
 ## Public archive and reader compatibility, 1 January 2027
 
 Automated maintainer review of the integration based on `9c72951`. The three previous topic snapshots match the trees already published in the main history. The optional [scoped readers](extensions/scoped-readers/README.md) use the starter's own policy and sibling video reader. No deployment configuration is included.

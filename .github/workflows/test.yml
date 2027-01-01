@@ -29,5 +29,37 @@ jobs:
         run: |
           node --version
           test "$(node --version)" = "v$(cat .nvmrc)"
+      - name: Install the optional calendar library
+        run: python -m pip install --require-hashes -r skills/install-minisamantha/scripts/requirements-calendar.txt
       - name: Offline tests
         run: python -m unittest discover -s tests -v
+
+  # The offline tests simulate OpenClaw. This job asks the real one.
+  real-openclaw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        openclaw: ["2026.12.18", "2026.12.26"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Install OpenClaw without running package scripts
+        run: npm install --prefix "$RUNNER_TEMP/openclaw" --ignore-scripts --no-audit --no-fund "openclaw@${{ matrix.openclaw }}"
+      - name: Check the starter profile with the real OpenClaw
+        run: |
+          python -B skills/install-minisamantha/scripts/check_install.py --json \
+            --openclaw "$RUNNER_TEMP/openclaw/node_modules/openclaw/openclaw.mjs" \
+            --allow-finding gateway.trusted_proxies_missing \
+            --allow-finding summary.attack_surface
+      - name: Start the closed gateway and check that the profile still matches
+        run: python -B tests/real_gateway_check.py "$RUNNER_TEMP/openclaw/node_modules/openclaw/openclaw.mjs"

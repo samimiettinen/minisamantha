@@ -42,17 +42,15 @@ The report intentionally does **not** inspect or certify your running installati
 | `FAIL` | Unsupported/unverified version, invalid config, unresolved credentials, critical audit finding, inspection failure, or inconsistent CLI output |
 | `NOT RUN` | No test evidence; never substitute this for a pass |
 
-Exit code `0` means the bounded checks passed without warnings. Exit `1` means `REVIEW` or `FAIL`; exit `2` means the checker could not prepare the run. Inspect the statuses rather than treating every nonzero exit as an installation failure.
+Exit code `0` means the bounded checks passed without warnings. Exit `1` means `REVIEW` or `FAIL`; exit `2` means the checker could not prepare the run. Inspect the statuses rather than treating every nonzero exit as an installation failure. The automated tests use `--allow-finding ID` to accept one reviewed warning and still stop on any new one.
 
-On the tested **OpenClaw 2026.10.6 / Node 24.22.1** combination, the fresh disabled starter returns `REVIEW`:
+On **OpenClaw 2026.12.18 and 2026.12.26 with Node 26.15.1**, checked on 1 January 2027, the fresh disabled starter returns `REVIEW` with one warning. The informational `summary.attack_surface` entry is also listed.
 
 | Finding ID | Disposition for this exact starter |
 | --- | --- |
-| `core/doctor/browser` | Doctor reports even explicitly disabled system-profile import as a warning. Keep both browser enablement and `allowSystemProfileImport` false; do not import personal cookies |
-| `core/doctor/heartbeat-cadence-migration` | Fresh state has no scheduler rows for the disabled heartbeats. `heartbeat.every: "0m"` is still supported. Keep it off; this check does not run Doctor fixes or initialize a gateway |
-| `core/doctor/node-hosting-preconditions` | Loopback-only access prevents remote node hosting, which this starter does not need. Keep loopback binding |
-| `core/doctor/skill-workshop-tool-policy` | The sandbox/tool limits prevent autonomous skill authoring. Keep those limits |
 | `gateway.trusted_proxies_missing` | Expected only while access is direct loopback and there is no reverse proxy. Reassess if exposure changes; never trust arbitrary proxies |
+
+OpenClaw replaced heartbeats with [automation jobs](https://docs.openclaw.ai/automation/cron-jobs). A profile made by an older copy of this kit still contains `agents.defaults.heartbeat`, which these releases reject as an unknown key. On a stopped gateway, back up `openclaw.json`, remove that key and validate again. Do not run a general repair to clear it.
 
 These explanations apply to the exact generated profile, not any finding with a matching ID in an existing deployment. Recheck new warnings or changed releases privately. Do not enable browsers, remote binding, tools, or automatic fixes just to obtain a green report. [Validation evidence](../../../VALIDATION.md) records the actual run and its limits.
 
@@ -62,4 +60,4 @@ New profiles store the random token in `secrets/gateway-token` (mode `600`, pare
 
 Back up the config **and** referenced file with encryption and preserved permissions. A moved/restored profile needs its absolute secret/workspace paths reviewed before activation. Do not replace the file with a symlink or hardlink, or relax permissions. Existing installations need a separately reviewed secrets migration; this scaffold still refuses to overwrite them.
 
-Production groups remain disabled until native-mention, untagged/reply-only/quote-only, denied-sender, unknown-room and cross-room canary tests pass. Passing schema validation or setting `requireMention` does not prove filtering happens before model/context access. This update supplies no custom ingress patch or additional group permissions.
+Groups remain disabled until the untagged, denied-sender, unknown-room and cross-room canary tests pass under [the group rule](security.md#the-group-rule). Passing schema validation or setting `requireMention` does not prove filtering happens before model/context access. This kit supplies no custom ingress patch or additional group permissions.

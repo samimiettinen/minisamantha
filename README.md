@@ -4,7 +4,7 @@ Build an OpenClaw agent on a **dedicated Mac, Linux computer or Windows PC with 
 
 [Install with ChatGPT](#install-with-chatgpt) · [Choose an included model](skills/install-minisamantha/references/subscription.md) · [Finnish WhatsApp voice](skills/whisper-medium-fi/README.md) · [Claude Code or manual setup](skills/install-minisamantha/references/install.md)
 
-Start with **GPT-6.1 Sol** or **Claude Opus 5.5** at **medium** effort only when the exact account and OpenClaw route are covered by your monthly plan. [Preview the selection](skills/install-minisamantha/references/subscription.md) before applying it. The installer refuses mixed API-key credentials and missing model inventory. You verify the billing terms and disable overages. No automatic switch to a paid model.
+Start with **GPT-6.1 Sol** at **medium** effort. **Claude Opus 5.5** is the advanced alternative, because Anthropic may charge its use through OpenClaw as extra usage. Use either only when the exact account and OpenClaw route are covered by your monthly plan. [Preview the selection](skills/install-minisamantha/references/subscription.md) before applying it. The installer refuses mixed API-key credentials and missing model inventory. You verify the billing terms and disable overages. No automatic switch to a paid model.
 
 **[T2A offline demo](skills/install-minisamantha/references/t2a.md)** · Try one human-approved handoff locally. Peer requests over WhatsApp stay off. They require a separate gateway integration and a live acceptance test.
 
@@ -60,6 +60,7 @@ python3 -B -m unittest discover -s tests -v
 | OpenClaw 2026.10.2 | Local CLI version and channel-login help inspected on 2026-10-12; no full deployment compatibility test |
 | OpenClaw 2026.10.6 / Node 24.22.1 | Disposable owner/T2/T3 scaffold accepted by the real CLI on 2026-10-22; file SecretRef resolved; Doctor/audit warnings reviewed. No running gateway tested |
 | OpenClaw 2026.12.18, Node 24/26 | Reviewed release and plugin interfaces. Verify the actual host, plugin, linked phone, gateway process and sandbox. |
+| OpenClaw 2026.12.18 and 2026.12.26, Node 26.15.1 | CI validates the starter with the real CLI, starts the closed gateway and runs one scheduled command. 2026.12.26 is new: 2026.12.18 stays the installation target for now. |
 | `openai/gpt-6.1-sol` or `anthropic/claude-opus-5-5` | Choose one verified subscription route before starting. The disabled scaffold keeps its legacy placeholder until selection. |
 | Live WhatsApp, model, sandbox, restore | Operator acceptance tests required; not established by this repository's CI |
 
@@ -77,7 +78,11 @@ Version and model information ages quickly. Check the target release and advisor
 - [Optional local compatibility check](skills/install-minisamantha/references/local-check.md): exercise your installed CLI on a disposable starter and read `PASS`, `WARN`, `FAIL`, and `NOT RUN` results.
 - [Deployment review](skills/install-minisamantha/references/deployment-review.md): context and recovery requirements, organisational-use checks, and Finnish language quality.
 - [Acceptance tests](skills/install-minisamantha/references/acceptance.md): positive and negative tests required before enabling groups.
-- [First jobs](skills/install-minisamantha/references/first-jobs.md): six starter playbooks, from guest question sets to research notes, so the deployment does real work within the same limits.
+- [Calendar and Monday market note](skills/install-minisamantha/references/calendar-and-market.md): optional read-only copies of a calendar and public feeds, and a scheduled note to the owner.
+- [Always-on service](skills/install-minisamantha/references/always-on.md): start after a restart on macOS, Linux and WSL2, with a pass/fail restart drill.
+- [Managed agent](skills/install-minisamantha/references/managed-agent.md): run an agent for someone else with approved updates, rollback and no access to their messages.
+- [Go-live page](skills/install-minisamantha/references/go-live.md): one page to complete before daily use.
+- [First jobs](skills/install-minisamantha/references/first-jobs.md): nine starter playbooks, from guest question sets to a Monday market note, so the deployment does real work within the same limits.
 - A standard-library Python scaffold tool, persona/policy templates, and offline regression tests.
 
 ## Small by design
@@ -93,9 +98,9 @@ Version and model information ages quickly. Check the target release and advisor
 
 These are **security contexts, not rankings of people**. A familiar person in a group does not get T1 powers. T4/T5 blocking is a conservative MiniSamantha design choice; the presentation's tier labels are not a complete technical specification.
 
-Production groups stay disabled until strict-tag ingress tests pass, including no model call on quote/reply-only activation. A prompt instruction is not that filter, and this kit ships no ingress patch. Owner-only DMs can be deployed separately after their own acceptance tests pass.
+In OpenClaw a reply to the bot, or a quote of it, counts as a mention, and WhatsApp has no setting that turns this off. The first release accepts this in **one room where the owner is the only approved sender**. Anyone else gets silence, tagged or not. Adding another sender to a room first needs a filter that requires a fresh tag, and this kit does not include one. See [the group rule](skills/install-minisamantha/references/security.md#the-group-rule). Owner-only DMs can be deployed separately after their own acceptance tests pass.
 
-The starter has no autonomous file writes, shell, web fetching, MCP servers, or cross-session tools. The operator maintains memory from proposed patches. The optional readers stay disabled until a separate operator review. Replies to an admitted request are the only routine external output. A human publishes drafts elsewhere.
+The starter agent has no autonomous file writes, shell, web fetching, MCP servers, or cross-session tools. If the operator turns on calendar or market copies, a separate script on the computer fetches them and the agent only reads the files. The operator maintains memory from proposed patches. The optional readers stay disabled until a separate operator review. Replies to an admitted request are the only routine external output. A human publishes drafts elsewhere.
 
 Check [the same video with both models](extensions/youtube-reader/README.md#compare-models) before switching. Test [YouTube reading](extensions/youtube-reader/README.md) in T1 first. Keep context management separate. Lossless Claw is optional and must never pool private and group history. See the [extension guide](skills/install-minisamantha/references/recommended-extensions.md).
 
@@ -186,7 +191,7 @@ MiniSamanthan [asennusohje](skills/install-minisamantha/references/install.md) j
 
 Voit [asentaa MiniSamanthan ChatGPT:n opastuksella](#install-with-chatgpt). Valitse [GPT-6.1 Sol tai Claude Opus 5.5](skills/install-minisamantha/references/subscription.md) vain, jos käyttö OpenClawissa sisältyy kuukausitilaukseesi. Poista maksullinen lisäkäyttö käytöstä. Pidä kirjautumistiedot ja QR-koodit omalla koneella.
 
-Paketissa on asennusohje Claude Codelle ja OpenClawille, WhatsAppin tarkistustyökalu sekä kuusi työohjetta. Ohjeiden avulla voit esimerkiksi kokeilla uutta taitoa ja tarkistaa, mitä agentin kannattaa muistaa.
+Paketissa on asennusohje Claude Codelle ja OpenClawille, WhatsAppin tarkistustyökalu sekä yhdeksän työohjetta. Ohjeiden avulla voit esimerkiksi kokeilla uutta taitoa ja tarkistaa, mitä agentin kannattaa muistaa.
 
 Lue ensin [asennusohje](skills/install-minisamantha/references/install.md). Ota käyttöön ensin pelkkä oma yksityisviesti ja sitten yksi testiryhmä. Jos käsittelet organisaation asiakasdataa, arvioi käyttötapaus ensin [Tekoälyasetus-työkalupakilla](https://github.com/samimiettinen/tekoalyasetus). Suomenkielisiin vastauksiin sopii [Suomen kieli -skill](https://github.com/samimiettinen/suomen-kieli).
 

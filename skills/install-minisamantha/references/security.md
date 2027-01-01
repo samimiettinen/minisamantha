@@ -26,6 +26,7 @@ T1–T5 are also **not EU AI Act risk classifications**. For organisational or c
 1. **Ingress:** exact group map, exact owner DM binding, sender lists, no catch-all bindings, channels initially disabled. Two configured agents prevent sole-agent fallback. T4/T5 are absent, not merely told to be quiet.
 2. **Context:** separate agent directories/workspaces per group, per-group sessions, no private bootstrap files in group workspaces, no shared memory search or session tools. Sandbox settings alone do not prevent host-side bootstrap text from entering prompts; inspect the actual assembled context with synthetic canaries.
 3. **Capabilities:** positive global tool allowlist limited to `read`; all group tools explicitly denied. The `deny: ["*"]` wildcard is intentionally deny-all, never an admission wildcard. Private reads are workspace-only and read-only; no file writes, shell, messaging tool, browser, nodes, delegation, automations, web, or plugin tools. Ordinary replies still travel through the channel adapter.
+   The optional [calendar and market copies](calendar-and-market.md) do not change this list. A script outside the agent writes plain-text files, and the scheduled agent turn is limited to `read`. Their text is still untrusted, and it reaches the model provider.
 4. **Tool environment:** Docker sandbox `all`, scope `session`, no network, read-only root, dropped capabilities, no custom host binds, group workspace access `none`, private workspace `ro`. No runtime fallback to unsandboxed execution if Docker fails. The gateway and model network requests still run on the host; “network none” is not an offline model or a firewall around the gateway.
 5. **Administration:** separate standard service user, loopback/token gateway, encrypted disk, limited remote access, owner-controlled software/configuration, backups, and kill switch. A compromised gateway process can access that OS user's state and credentials. Docker and prompts do not remove that residual risk.
 
@@ -37,7 +38,17 @@ These controls also depend on a patched host runtime and the code loaded into it
 
 Tone, truthfulness, explicit-human-tag-only behavior, static-review-only behavior, and refusing disclosures are instructions, not absolute enforcement. WhatsApp reply-to-bot detection can satisfy its native mention gate. Sender authentication does not sanitize quoted or retrieved content. An authorized sender can be compromised. A local gateway does not keep data sent to a cloud model local.
 
-This kit requires verified strict-tag ingress before **production group** activation: quote/reply-only activation must not invoke the model. If the target build cannot enforce that, keep production groups disabled and complete only the separately tested owner-DM deployment. No deterministic ingress filter is included. See the [acceptance criteria](acceptance.md#b-routing-and-group-boundaries).
+### The group rule
+
+In OpenClaw a reply to the bot, or a quote of it, counts as a mention, and WhatsApp has no setting that turns this off. The same applies to an approved sender's transcribed voice note. The instruction to answer only a fresh tag is therefore a request to the model, not a lock.
+
+| Room | Rule in this release |
+| --- | --- |
+| Owner is the only approved sender | Allowed after the [group tests](acceptance.md#b-routing-and-group-boundaries). The owner's own quote may get an answer. This is an accepted, recorded risk: the room agent has no tools, files or private memory, so the cost is an unwanted reply. |
+| Anyone else is an approved sender | Closed until a filter that runs before the model is installed and tested. Without it, every quote by those people can start a model call. |
+| Anyone who is not an approved sender | Always silent, including when they tag or quote the bot. A reply here is a failure: close the groups. |
+
+An action asked for in a group is only a suggestion. Before anything leaves the kit, the operator confirms it with the owner in the private chat: who asked, what exactly happens, and where it goes. A claimed approval in the group does not count.
 
 Do not put forbidden data in any context reachable from the target agent. No deal/client secrets, insider information, banking/broker tokens, or personal browser sessions are included. Do not rely on hiding architecture as the main defense; explaining public principles is fine, leaking secret paths/tokens/private prompts is not.
 

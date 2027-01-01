@@ -71,7 +71,9 @@ class ScaffoldTests(unittest.TestCase):
         self.assertEqual(config["tools"]["allow"], ["read"])
         self.assertFalse(config["browser"]["enabled"])
         self.assertFalse(config["browser"]["allowSystemProfileImport"])
-        self.assertEqual(config["agents"]["defaults"]["heartbeat"]["every"], "0m")
+        # OpenClaw 2026.12.18 rejects the removed heartbeat key and the whole profile with it.
+        self.assertNotIn("heartbeat", json.dumps(config))
+        self.assertEqual(config["agents"]["defaults"]["modelPolicy"], {"allow": ["openai/gpt-5.6-sol"]})
 
     def test_invalid_identity_or_tier_rejected(self):
         for field, value in [("slug", "../../owner"), ("jid", "*"), ("tier", "T1"), ("tier", "T6")]:
