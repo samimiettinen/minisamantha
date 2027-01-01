@@ -81,6 +81,7 @@ Version and model information ages quickly. Check the target release and advisor
 - [Calendar and Monday market note](skills/install-minisamantha/references/calendar-and-market.md): optional read-only copies of a calendar and public feeds, and a scheduled note to the owner.
 - [Always-on service](skills/install-minisamantha/references/always-on.md): start after a restart on macOS, Linux and WSL2, with a pass/fail restart drill.
 - [Managed agent](skills/install-minisamantha/references/managed-agent.md): run an agent for someone else with approved updates, rollback and no access to their messages.
+- [Review an agent already in use](skills/install-minisamantha/references/existing-agent.md): a read-only order of checks, what each one proves, and the tests that need another computer or a maintenance window.
 - [Go-live page](skills/install-minisamantha/references/go-live.md): one page to complete before daily use.
 - [First jobs](skills/install-minisamantha/references/first-jobs.md): nine starter playbooks, from guest question sets to a Monday market note, so the deployment does real work within the same limits.
 - A standard-library Python scaffold tool, persona/policy templates, and offline regression tests.

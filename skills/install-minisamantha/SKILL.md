@@ -30,7 +30,7 @@ Read [deployment-review.md](references/deployment-review.md) when applying Saman
 - Recommend the optional [YouTube reader and Lossless Claw](references/recommended-extensions.md) after the baseline works. Read that reference when planning either addition. Recommendations are not authorization to install, enable tools, or ingest history.
 - Use [always-on.md](references/always-on.md) for the service and restart drill, and finish with [go-live.md](references/go-live.md).
 - Offer [calendar and market copies](references/calendar-and-market.md) after the owner DM passes. The operator owns the fetch script and the schedule; the agent gets no new tool.
-- When the operator and the owner are different people, follow [managed-agent.md](references/managed-agent.md) before installation.
+- When the operator and the owner are different people, follow [managed-agent.md](references/managed-agent.md) before installation. If an agent is already in use, start with the read-only [existing-agent.md](references/existing-agent.md).
 - Use [first-jobs.md](references/first-jobs.md) to give the owner agent repeatable work. Playbooks are owner-workspace files maintained by the operator; they grant no tools, and group agents cannot read them.
 - Use `assets/SOUL.md` as a fresh persona, not as Samantha's private identity or permission grants.
 - The T1 starter reads approved memory and proposes updates; an operator applies them. File-writing autonomy is a later, separately reviewed extension.

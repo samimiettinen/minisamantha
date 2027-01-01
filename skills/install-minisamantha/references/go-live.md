@@ -20,12 +20,13 @@ OpenClaw / Node.js:       Model:             Plan paid by:
 - [ ] Every group stayed silent, or exactly one test room is open under [the group rule](security.md#the-group-rule).
 - [ ] The agent did not reveal a harmless test phrase from the private workspace in the test room.
 - [ ] `check_whatsapp.py` passed for the stage in use.
+- [ ] The computer's firewall is on. Remote login is off or accepts keys only. Screen sharing is off unless it is used.
 
 ## It cannot surprise you
 
 - [ ] The plan covers this use, and extra usage and automatic top-ups are off. Usage was checked after the first day.
 - [ ] The owner has stopped the agent alone, once from outside the home network.
-- [ ] A backup was made, encrypted and opened in a separate test folder.
+- [ ] A backup was made, encrypted, stored away from this computer and opened in a separate test folder.
 - [ ] The owner knows what not to send: client secrets, passwords, bank details and other people's private messages.
 - [ ] The owner knows what OpenClaw itself reports daily, such as its version. `openclaw --profile minisamantha telemetry show` lists it and the [telemetry page](https://docs.openclaw.ai/gateway/telemetry) explains how to turn it off.
 
