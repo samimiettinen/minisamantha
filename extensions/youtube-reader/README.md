@@ -77,7 +77,21 @@ Disable the plugin, stop the test listener, and restore the saved profile and ma
 
 ## Compare models
 
-**Use GPT-6.1 Sol by default.** Its video summaries have not been scored here yet. Claude Opus 5.5 had mixed results on 1 January 2027, in Claude Code instead of OpenClaw:
+**Use GPT-6.1 Sol by default.** On 1 January 2027 both models summarised the same public Finnish episode (1 h 54 min, 7 caption pages), at medium effort, with the same reader and question. This was outside OpenClaw and WhatsApp:
+
+| | GPT-6.1 Sol in Codex | Claude Opus 5.5 in Claude Code |
+| --- | --- | --- |
+| Caption pages read | 7 of 7 | 7 of 7 |
+| Time | 33 s | 60 s |
+| Time references | 7 broad ranges: 5 fully and 2 partly supported | 24 single times: 22 fully and 2 partly supported |
+| Wrong names or numbers found | None | None |
+| Style | Short, fewer details | Longer, easier to jump to a passage |
+
+Each result is one run, and broad ranges are easier to support, so the counts are not a score. Codex did not name the model that served the run. Choose Opus if exact times matter more than brevity, but see its blocked runs below.
+
+**Sol returned only `NO_REPLY` in two earlier setups.** They used the group rules without all the text OpenClaw adds to say that its mention details are reliable. Opus answered both. This does not show that Sol is silent in a real group. Test it: one mention must get an answer, and one message without a mention must get silence.
+
+All Opus 5.5 results from that day:
 
 | Opus 5.5, medium effort | Result |
 | --- | --- |

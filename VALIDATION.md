@@ -8,6 +8,7 @@ Automated maintainer change based on `b51bda0`. One managed OpenClaw agent, not 
 | --- | --- |
 | Seen in real use | WhatsApp linked and connected, gateway on loopback with a token, mentions required in every open room of the account in use, GPT-6.1 Sol selected, one scheduled job succeeded |
 | Changed in the kit | The health report now fails when the running gateway and the command line have different versions. Go-live and restart pages ask for a firewall, key-only remote login, a backup away from the computer and comparison of start times. |
+| GPT-6.1 Sol video summary | [One public Finnish episode](extensions/youtube-reader/README.md#compare-models) through Codex at medium effort, compared with Opus 5.5 in Claude Code. Replaces the "NOT RUN" for Sol summaries in the next section. Either model through a live OpenClaw or WhatsApp is still NOT RUN. |
 | NOT RUN, real use | Denied people, separation between chats, message delivery, restart drill, restore, emergency stop |
 | NOT RUN, fresh installation | Everything in the two lists above that needs a phone, a model answer, a sandbox or a restart |
 
