@@ -54,4 +54,7 @@ class HostTests(unittest.TestCase):
         self.assertNotIn("openclaw@latest", runbook)
         self.assertIn("check_whatsapp.py --stage owner --require-pilot-room --status-stdin &&", runbook)
         self.assertIn("check_whatsapp.py --stage link --status-stdin &&", runbook)
+        # An unlinked account never passes the status check, so it cannot guard the QR login.
+        login = runbook.index("channels login --channel whatsapp")
+        self.assertNotIn("--status-stdin", runbook[runbook.index("## 6."):login])
         self.assertIn("config set channels.whatsapp.groupPolicy disabled", (ref / "whatsapp.md").read_text())

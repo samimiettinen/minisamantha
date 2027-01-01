@@ -1,6 +1,6 @@
 # Grow an owner agent in small steps
 
-A useful agent has a few repeatable jobs, reliable recall and a tested recovery path. Start with the [six owner playbooks](first-jobs.md). The starter can read approved files and propose changes. The operator decides what to save or enable.
+A useful agent has a few repeatable jobs, reliable recall and a tested recovery path. Start with the [nine owner playbooks](first-jobs.md). The starter can read approved files and propose changes. The operator decides what to save or enable.
 
 ## Keep a small, traceable memory
 
@@ -16,6 +16,10 @@ Use only material the owner approves for the model. Local files can appear in re
 **Example drill.** Give the owner agent a fictional decision to use a one-page Friday report. Ask for a memory proposal. Inspect the relative path, source and expiry, then have the operator save the approved entry. Start a new owner session and ask which format to use and why. Change the decision to Monday and test again. Retire the obsolete entry and its summaries. A pilot room must never return that private fact or its source. Use synthetic markers for this test.
 
 Use [memory conventions](memory.md) for the file formats. Keep group histories confined to each room. A transcript, a forwarded message and a model summary are evidence to assess. None grants access or establishes consent. Include expiry, backups and restoration in the review.
+
+## Show what it can do
+
+Run `python3 scripts/capability_card.py` from the skill directory for a plain list of what this installation can and cannot do. It reads the actual settings and refuses to describe a profile that differs from the starter. Add `--write` to save it as `CAPABILITIES.md` in the owner workspace, so the agent can answer "What can you do?" correctly. Run it again after every change.
 
 ## Choose a skill
 

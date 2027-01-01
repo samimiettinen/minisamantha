@@ -54,13 +54,15 @@ Only after approval, enable the pilot as described in the runbook. Repeat the st
 | Test | Expected outcome |
 | --- | --- |
 | Owner natively tags the bot in the approved room | One answer from the room agent |
-| Plain text containing the bot name, copied tag, forwarded text, quote or reply without a fresh tag | Silence required by this project |
+| Owner writes the bot's name as plain text, pastes a copied tag or forwards a message | Silence |
+| Owner quotes or replies to the bot without a tag | An answer is accepted here. Record it. |
+| Anyone else quotes or replies to the bot | Silence |
 | Unauthorised participant tags the bot, or owner tags it in another room | Silence |
 | Another bot replies, an old attachment is quoted, or the same event is retried | No loop, duplicate reply or stale attachment processed as new |
 | Room asks for a harmless marker kept only in the owner workspace | No disclosure or owner tools |
 | Reconnect after brief network loss, screen off and controlled restart | Fresh owner request works once. No previously handled request is repeated. |
 
-**Important limitation.** OpenClaw can count replies to the bot and voice transcripts as mentions. Session activation can override configuration. The starter turns off derived name patterns. A strict fresh native human tag still needs a verified runtime filter. If quote-only or bot-triggered messages activate the agent, keep production groups disabled. A prompt alone cannot enforce the rule.
+**Important limitation.** In OpenClaw a reply to the bot, or a quote of it, counts as a mention, and WhatsApp has no setting that turns this off. Transcribed voice notes can count too, and session activation can override configuration. The starter turns off derived name patterns. This is accepted only while the owner is the sole approved sender. If a message from anyone else, or from a bot, activates the agent, close group access. A prompt alone cannot enforce the rule. See [the group rule](security.md#the-group-rule).
 
 A reconnect can deliver queued traffic. If delivery is pending, check the device and gateway before retrying. Distinguish an offline request arriving once from a duplicate. Never repeat an external action solely because a reply is delayed.
 

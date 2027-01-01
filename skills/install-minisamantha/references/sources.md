@@ -67,7 +67,7 @@ The real released CLI accepted the changed scaffold and resolved its token; nega
 - Native transcripts plus backups by default; Lossless Claw and a transcript-first YouTube reader are recommended optional additions, not installed or live-tested components.
 - Read-only owner tools and **zero group tools**, narrower than full Samantha.
 - T4/T5 blocked, rather than interacting with hostile users.
-- No browser automation, email, M365, eToro, media generation, specialist agents, or autonomous recurring tasks.
+- No browser automation, email, M365, eToro, media generation or specialist agents. No recurring task runs unless the operator adds one of the two [optional jobs](calendar-and-market.md).
 - No live channel, model, Docker-isolation, restore, or Claude Code execution certification from static tests. Those belong to the operator's acceptance run.
 
 The skill-creation workflow influenced the packaging: a small operator workflow with separately loaded references, reusable assets, an explicit-invocation adapter, and an offline-tested scaffold. No safety claim depends on skill text alone.

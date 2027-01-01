@@ -1,0 +1,11 @@
+{
+  "timezone": "Europe/Helsinki",
+  "calendar": {"url": "https://calendar.example.com/private/basic.ics", "days": 7},
+  "market": {
+    "days": 7,
+    "feeds": [
+      {"name": "Central bank news", "url": "https://bank.example.com/news.rss"},
+      {"name": "Business news", "url": "https://news.example.org/business.xml"}
+    ]
+  }
+}

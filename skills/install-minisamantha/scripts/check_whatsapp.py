@@ -86,6 +86,9 @@ def check_policy(root, stage, require_pilot_room=False):
         # Older closed profiles had no effort key. Do not silently rewrite them.
         if primary in (PLANS["sol"], PLANS["opus"]) and "thinkingDefault" not in cfg["agents"]["defaults"]:
             del expected["agents"]["defaults"]["thinkingDefault"]
+    # Profiles created before 2027 lack this list until their gateway first starts.
+    if "modelPolicy" not in cfg["agents"]["defaults"]:
+        del expected["agents"]["defaults"]["modelPolicy"]
     if "tts" in cfg or "media" in cfg["tools"]:
         enable_voice(expected, root)
         require(equal(local_json(root / "voice/tts.json"), PREFS), "voice-preferences-drift")

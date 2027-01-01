@@ -74,7 +74,15 @@ Do not use `sudo npm`, `@latest`, auto-update from a group, or third-party insta
 
 Optionally run `python3 scripts/check_install.py` from the skill directory. It checks the selected installed CLI against disposable synthetic state, never your live profile. Read [the result and expected warnings](local-check.md); it does not install software, connect channels, or prove service/runtime isolation.
 
-Provision the sandbox image using the target release's [official image instructions](https://docs.openclaw.ai/gateway/sandboxing/images-and-setup). The npm package does not contain the source-checkout `scripts/sandbox-setup.sh`; do not run a guessed path. Review and build the documented Dockerfile, record its base digest and resulting image ID, and use `openclaw-sandbox:bookworm-slim` for this scaffold. Pin the actual deployment image by a verified immutable reference where supported. Rebuild deliberately for security updates. No Docker socket or host home-directory bind belongs inside a tool container.
+Build the sandbox image before creating the profile. The scaffold expects `openclaw-sandbox:trixie-slim`, which the installed release builds itself. Read the [official image instructions](https://docs.openclaw.ai/gateway/sandboxing/images-and-setup) and the script, then run it:
+
+```sh
+less "$(npm root --global)/openclaw/scripts/sandbox-image-build.sh"
+bash "$(npm root --global)/openclaw/scripts/sandbox-image-build.sh"
+docker image inspect --format '{{.Id}}' openclaw-sandbox:trixie-slim
+```
+
+Record the image ID. Without this image a sandboxed file read fails, and the owner agent cannot open its playbooks. Rebuild deliberately for security updates. No Docker socket or host home-directory bind belongs inside a tool container.
 
 ## 3. Generate a protected, disabled profile
 
@@ -88,7 +96,7 @@ Enter the verified owner number in the hidden local prompt. Keep personal number
 
 The tool creates a mode-600 config and a separate random token at `secrets/gateway-token`, inside protected mode-700 directories. Config contains a file SecretRef, not the token value. The secret file remains plaintext at rest; file permissions are not a vault. Keep the entire profile on encrypted local disk, outside this repository and cloud sync. Config still contains private identities and paths: do not publish it. Back up both files with encryption and preserved permissions; if moved, explicitly repair absolute secret and workspace paths before use. See [credential storage](local-check.md#gateway-credential-storage).
 
-It creates separate workspaces/agent directories, disables channels and heartbeats, and denies group tools. T4/T5 registry entries receive **no route and no channel admission**. Even with no groups, an unbound second agent prevents a sole-agent fallback into the private owner agent. That placeholder must never receive a binding.
+It creates separate workspaces/agent directories, disables channels, creates no scheduled jobs, and denies group tools. T4/T5 registry entries receive **no route and no channel admission**. Even with no groups, an unbound second agent prevents a sole-agent fallback into the private owner agent. That placeholder must never receive a binding.
 
 If you intend to test a group on the first day, include just that verified room in the initial registry. Adding a room later is an explicit configuration change: back up first, create its separate workspace and agent directory from the group templates, add a strict-model/tool-denied agent entry, an exact binding, and its mention-gated channel entry. Validate and run the room-isolation tests before activation. The scaffold is intentionally not an in-place updater; do not regenerate over an established profile.
 
@@ -154,11 +162,17 @@ In an **operator-controlled terminal on the gateway host**, inspect the installe
 openclaw --profile minisamantha channels login --help
 python3 scripts/check_whatsapp.py --stage closed &&
   openclaw --profile minisamantha config set channels.whatsapp.enabled true &&
-  set -o pipefail
-openclaw --profile minisamantha channels status --channel whatsapp --probe --json |
-  python3 scripts/check_whatsapp.py --stage link --status-stdin &&
+  openclaw --profile minisamantha gateway status --require-rpc &&
+  python3 scripts/check_whatsapp.py --stage link &&
   openclaw --profile minisamantha channels login --channel whatsapp --account default --agent owner
-openclaw --profile minisamantha channels status --channel whatsapp --probe
+```
+
+Before the scan, the channel status correctly says "Not linked", so the check with `--status-stdin` can only pass afterwards. Run it now:
+
+```sh
+set -o pipefail
+openclaw --profile minisamantha channels status --channel whatsapp --probe --json |
+  python3 scripts/check_whatsapp.py --stage link --status-stdin
 ```
 
 The `--agent owner` selector identifies the installation workspace for this multi-agent setup. It does not change message routing. Check the installed help before use. Do not select another account to get past a failed login.
@@ -196,11 +210,11 @@ openclaw --profile minisamantha channels status --channel whatsapp --probe --jso
 
 Initially only the owner is in `groupAllowFrom`. The group map controls **which rooms**; `groupAllowFrom` controls **which senders across those rooms**. Do not treat room admission as participant authorization. To add collaborators, obtain an explicit common sender roster and retest denied senders. If different rooms need different enforceable rosters, use only a verified per-room sender-control feature of your release or separate deployments; do not assume the global list is per-room. No `*` admission entries.
 
-`requireMention` also accepts some reply-to-bot activation in OpenClaw. The prompt's stricter explicit-human-tag rule is behavioral. **For this kit, production groups remain disabled until the strict-tag ingress acceptance tests pass**, including no model invocation on quote-only/reply-only activation. This may require a separately reviewed ingress filter or a verified target-release fix; neither is shipped here. Owner-only DMs may be handed over separately after their own tests pass; private test groups are only for bounded acceptance work. Do not reinterpret a polite model refusal as successful ingress filtering. Prevent bot loops with sender allowlists, not claims that WhatsApp can always detect bots.
+**The group rule.** In OpenClaw a reply to the bot, or a quote of it, counts as a mention, and WhatsApp has no setting that turns this off. In this release, groups mean one room with the owner as the only approved sender. The owner's own quote may get an answer; anyone else must get silence. Do not add other senders without a tested filter that requires a fresh tag; neither OpenClaw nor this kit supplies one for WhatsApp. Read [the full rule](security.md#the-group-rule). Prevent bot loops with sender allowlists, not claims that WhatsApp can always detect bots.
 
 Check the actual target build and rerun the current-message, quote-only, native-mention, and recovery tests. A patch or successful test from another deployment does not establish these guarantees here; copying policy prose does not install runtime corrections. See [deployment review](deployment-review.md).
 
-Close the test room after testing. Recheck the owner stage and the approved negative cases. Only after all live tests pass, install the named profile's service using `gateway install --help` and the supported command. Verify its launch environment, paths, identity, token handling, and port. Do not replace another profile's service. Test logout/reboot/remote recovery before unattended operation.
+Close the test room after testing and recheck the owner stage. Only after all live tests pass, continue with [the always-on service](always-on.md). Then finish [the go-live page](go-live.md).
 
 ## 7. Operations, backup, and recovery
 

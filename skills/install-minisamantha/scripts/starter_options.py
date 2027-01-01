@@ -15,6 +15,7 @@ def select_model(cfg, model):
     defaults = cfg["agents"]["defaults"]
     defaults["thinkingDefault"] = "medium"
     defaults["models"] = {model: {"agentRuntime": {"id": "openclaw"}}}
+    defaults["modelPolicy"] = {"allow": [model]}
     for agent in (defaults, *cfg["agents"]["entries"].values()):
         agent["model"] = {"primary": model, "fallbacks": []}
         agent["utilityModel"] = model

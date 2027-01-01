@@ -1,6 +1,6 @@
 # Select a monthly-plan model
 
-Choose **one** exact model. Check GPT-6.1 Sol first for an eligible ChatGPT/Codex login or choose Claude Opus 5.5 for an eligible Claude subscription. Neither model is a fallback for the other. OpenClaw is the gateway. The provider and the owner’s plan determine entitlement and cost.
+Choose **one** exact model. **Use GPT-6.1 Sol with a ChatGPT login unless you have a reason not to.** Claude Opus 5.5 is for an operator who has checked on their own Claude account how OpenClaw use is billed: [OpenClaw's Anthropic page](https://docs.openclaw.ai/providers/anthropic) warns that requests treated as third-party use can be charged as extra usage instead of counting towards the plan. Neither model is a fallback for the other. OpenClaw is the gateway. The provider and the owner’s plan determine entitlement and cost.
 
 | Choice | Exact model | Required evidence |
 | --- | --- | --- |
