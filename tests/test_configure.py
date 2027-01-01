@@ -1,4 +1,6 @@
 """Exercise subscription policy and protected writes against synthetic OpenClaw metadata."""
+from contextlib import redirect_stdout
+import io
 import json
 import os
 from pathlib import Path
@@ -94,6 +96,24 @@ class ConfigTests(unittest.TestCase):
         self.path.write_text(json.dumps(cfg))
         with self.assertRaises(Refused):
             check_policy(self.root, "closed")
+
+    def run_main(self, *argv):
+        with patch.object(setup, "ROOT", self.root), patch.object(setup, "commission") as run, \
+                patch.object(sys, "argv", ["configure.py", *argv]), redirect_stdout(io.StringIO()):
+            self.assertEqual(setup.main(), 0)
+        return run.call_args.args
+
+    def test_sol61_is_the_default_choice_but_consent_is_not(self):
+        sol61 = "openai/gpt-6.1-sol"
+        self.assertEqual(self.run_main()[1:], (sol61, False, False, False, False))
+        self.assertEqual(self.run_main("--apply")[1:], (sol61, False, True, False, False))
+        self.assertEqual(self.run_main("--voice")[1:3], (None, True))
+        self.assertEqual(self.run_main("--model", "opus")[1], OPUS)
+        with patch.object(setup, "ROOT", self.root), patch.object(sys, "argv", ["configure.py", "--apply"]), \
+                redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(setup.main(), 1)
+        self.assertIn("confirm-included-plan", out.getvalue())
+        self.assertEqual(self.path.read_bytes(), self.original)
 
     def test_medium_routes_and_effort_drift(self):
         self.assertEqual(setup.PLANS["sol"], "openai/gpt-6.2-sol")

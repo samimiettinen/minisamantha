@@ -1,5 +1,15 @@
 # Kit validation
 
+## Default model and YouTube summaries, 1 January 2027
+
+Maintainer change based on `407a909`. `configure.py` now selects GPT-6.1 Sol when no model is named. Login, catalogue and billing checks are unchanged, and a new profile still has no verified model until they pass.
+
+| Check | Evidence |
+| --- | --- |
+| Default selection | Synthetic CLI metadata: no option selects `sol61`, `--voice` alone selects no model, and applying still needs the billing confirmation |
+| Opus 5.5 summaries in Claude Code | [Mixed results](extensions/youtube-reader/README.md#compare-models): two of three videos summarised, one blocked twice |
+| NOT RUN | GPT-6.1 Sol summaries, either model through a live OpenClaw or WhatsApp |
+
 ## Real OpenClaw starts and managed operation, 1 January 2027
 
 Automated maintainer review based on `7be278f`. Earlier tests simulated OpenClaw and missed four faults that stopped a real installation. All four are fixed.

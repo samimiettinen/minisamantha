@@ -11,7 +11,7 @@ import time
 
 from check_whatsapp import Refused, check_policy, equal, local_json, parse, require
 from scaffold import private_write
-from starter_options import PLANS, PREFS, enable_voice, select_model, voice_command
+from starter_options import DEFAULT_PLAN, PLANS, PREFS, enable_voice, select_model, voice_command
 
 ROOT = Path.home() / ".openclaw-minisamantha"
 SPEECH = Path(__file__).resolve().parents[2] / "whisper-medium-fi"
@@ -176,7 +176,7 @@ def commission(root, model=None, voice=False, apply=False, confirmed=False, setu
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=PLANS, help="Medium effort. Prefer sol61 or opus. sol retains GPT-6.2 Sol.")
+    parser.add_argument("--model", choices=PLANS, help="Medium effort. Default sol61 unless only --voice is given. sol retains GPT-6.2 Sol.")
     parser.add_argument("--voice", action="store_true")
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--confirm-monthly-only", action="store_true",
@@ -184,6 +184,9 @@ def main():
     parser.add_argument("--confirm-claude-setup-token", action="store_true",
                         help="Only for an OAuth token obtained directly with claude setup-token")
     args = parser.parse_args()
+    # Only the choice has a default. Login, catalogue and billing checks stay the same.
+    if args.model is None and not args.voice:
+        args.model = DEFAULT_PLAN
     try:
         commission(ROOT, PLANS.get(args.model), args.voice, args.apply,
                    args.confirm_monthly_only, args.confirm_claude_setup_token)
