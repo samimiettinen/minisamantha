@@ -4,7 +4,7 @@ Choose **one** exact model. **Use GPT-6.1 Sol with a ChatGPT login unless you ha
 
 | Choice | Exact model | Required evidence |
 | --- | --- | --- |
-| `--model sol61` | `openai/gpt-6.1-sol` | Healthy OpenAI OAuth profile, exact model available to that account, current included ChatGPT/Codex usage |
+| `--model sol61` (default) | `openai/gpt-6.1-sol` | Healthy OpenAI OAuth profile, exact model available to that account, current included ChatGPT/Codex usage |
 | `--model opus` | `anthropic/claude-opus-5-5` | Healthy Anthropic subscription OAuth or separately verified Claude Code OAuth setup token, exact model available under the applicable terms |
 
 New selections set [thinkingDefault](https://docs.openclaw.ai/tools/thinking) to `medium`. Start with [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) for a generalist using OpenAI. Choose [Opus 5.5](https://docs.openclaw.ai/providers/anthropic) for an eligible Anthropic login. Compare evidence on the [same video](../../../extensions/youtube-reader/README.md#compare-models) before changing providers. Check the actual served model, effort and any session override in a new session. An empty OpenClaw fallback list does not guarantee provider-side routing.
@@ -37,7 +37,7 @@ Check the same account for every routed agent, using its actual ID instead of `o
 
 ## 3. Preview and apply
 
-From the repository root, run **one** preview. For an Opus OAuth setup token, add the origin confirmation described above to both preview and apply.
+From the repository root, run **one** preview. Without `--model` or `--voice`, the helper selects `sol61`. The default skips no login, catalogue or billing check. For an Opus OAuth setup token, add the origin confirmation described above to both preview and apply.
 
 ```sh
 python3 -B skills/install-minisamantha/scripts/configure.py --model sol61

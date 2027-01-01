@@ -61,7 +61,7 @@ python3 -B -m unittest discover -s tests -v
 | OpenClaw 2026.10.6 / Node 24.22.1 | Disposable owner/T2/T3 scaffold accepted by the real CLI on 2026-10-22; file SecretRef resolved; Doctor/audit warnings reviewed. No running gateway tested |
 | OpenClaw 2026.12.18, Node 24/26 | Reviewed release and plugin interfaces. Verify the actual host, plugin, linked phone, gateway process and sandbox. |
 | OpenClaw 2026.12.18 and 2026.12.26, Node 26.15.1 | CI validates the starter with the real CLI, starts the closed gateway and runs one scheduled command. 2026.12.26 is new: 2026.12.18 stays the installation target for now. |
-| `openai/gpt-6.1-sol` or `anthropic/claude-opus-5-5` | Choose one verified subscription route before starting. The disabled scaffold keeps its legacy placeholder until selection. |
+| `openai/gpt-6.1-sol` (default) or `anthropic/claude-opus-5-5` | Verify one subscription route before starting. The disabled scaffold keeps its legacy placeholder until selection. |
 | Live WhatsApp, model, sandbox, restore | Operator acceptance tests required; not established by this repository's CI |
 
 Version and model information ages quickly. Check the target release and advisories before installing; a newer version number alone does not establish compatibility or safety.
@@ -187,7 +187,7 @@ MiniSamanthan [asennusohje](skills/install-minisamantha/references/install.md) j
 
 [Suomenkieliset ääniviestit](skills/whisper-medium-fi/README.md) tunnistaa omalla koneella toimiva Whisper Medium. Vastauksen lukee paikallinen puhesyntetisaattori. Puheesta ei veloiteta minuuttimaksua. Vastauksen laatiminen kuluttaa mallin käyttökiintiötä. Tarkista epäselvät nimet alkuperäisestä äänitteestä.
 
-[Neuvottelija-lukija](extensions/neuvottelija-reader/README.md) hakee vieraita, artikkeleita, jaksoja ja aikaleimattuja puheenvuoroja julkisesta arkistosta. Omistaja voi ottaa sen käyttöön erikseen. Mallin ensisijainen valinta on `--model sol61`, vaihtoehto `--model opus`. Molemmissa päättelytaso on `medium`. Vanha `--model sol` valitsee edelleen GPT-6.2 Solin.
+[Neuvottelija-lukija](extensions/neuvottelija-reader/README.md) hakee vieraita, artikkeleita, jaksoja ja aikaleimattuja puheenvuoroja julkisesta arkistosta. Omistaja voi ottaa sen käyttöön erikseen. Oletusmalli on `--model sol61`, vaihtoehto `--model opus`. Molemmissa päättelytaso on `medium`. Vanha `--model sol` valitsee edelleen GPT-6.2 Solin.
 
 Voit [asentaa MiniSamanthan ChatGPT:n opastuksella](#install-with-chatgpt). Valitse [GPT-6.1 Sol tai Claude Opus 5.5](skills/install-minisamantha/references/subscription.md) vain, jos käyttö OpenClawissa sisältyy kuukausitilaukseesi. Poista maksullinen lisäkäyttö käytöstä. Pidä kirjautumistiedot ja QR-koodit omalla koneella.
 

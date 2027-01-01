@@ -7,6 +7,7 @@ PLANS = {
     "opus": "anthropic/claude-opus-5-5",
     "sol": "openai/gpt-6.2-sol",  # Existing automation must keep the original model ID.
 }
+DEFAULT_PLAN = "sol61"
 
 
 def select_model(cfg, model):
