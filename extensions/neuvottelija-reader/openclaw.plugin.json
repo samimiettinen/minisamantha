@@ -1,0 +1,9 @@
+{
+  "id": "minisamantha-neuvottelija-reader",
+  "name": "Neuvottelija public archive",
+  "description": "Optional owner lookup of public episodes, guests, articles and transcripts",
+  "activation": { "onStartup": true },
+  "contracts": { "tools": ["neuvottelija_public_mcp"] },
+  "skills": ["./skills"],
+  "configSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+}

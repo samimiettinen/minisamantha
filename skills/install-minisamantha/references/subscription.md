@@ -1,11 +1,15 @@
 # Select a monthly-plan model
 
-Choose **one** exact model. Check GPT-6.2 Sol first for an eligible ChatGPT/Codex login or choose Claude Opus 5.5 for an eligible Claude subscription. Neither model is a fallback for the other. OpenClaw is the gateway. The provider and the owner’s plan determine entitlement and cost.
+Choose **one** exact model. Check GPT-6.1 Sol first for an eligible ChatGPT/Codex login or choose Claude Opus 5.5 for an eligible Claude subscription. Neither model is a fallback for the other. OpenClaw is the gateway. The provider and the owner’s plan determine entitlement and cost.
 
 | Choice | Exact model | Required evidence |
 | --- | --- | --- |
-| `--model sol` | `openai/gpt-6.2-sol` | Healthy OpenAI OAuth profile, exact model available to that account, current included ChatGPT/Codex usage |
+| `--model sol61` | `openai/gpt-6.1-sol` | Healthy OpenAI OAuth profile, exact model available to that account, current included ChatGPT/Codex usage |
 | `--model opus` | `anthropic/claude-opus-5-5` | Healthy Anthropic subscription OAuth or separately verified Claude Code OAuth setup token, exact model available under the applicable terms |
+
+New selections set [thinkingDefault](https://docs.openclaw.ai/tools/thinking) to `medium`. Start with [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) for a generalist using OpenAI. Choose [Opus 5.5](https://docs.openclaw.ai/providers/anthropic) for an eligible Anthropic login. Compare evidence on the [same video](../../../extensions/youtube-reader/README.md#compare-models) before changing providers. Check the actual served model, effort and any session override in a new session. An empty OpenClaw fallback list does not guarantee provider-side routing.
+
+For compatibility, `--model sol` still selects `openai/gpt-6.2-sol`. Existing profiles remain unchanged until reconfigured. Older Sol 6.2 and Opus profiles may omit the effort key. Reapply the intended option on the closed starter to pin medium.
 
 ## 1. Check with the account holder
 
@@ -36,7 +40,7 @@ Check the same account for every routed agent, using its actual ID instead of `o
 From the repository root, run **one** preview. For an Opus OAuth setup token, add the origin confirmation described above to both preview and apply.
 
 ```sh
-python3 -B skills/install-minisamantha/scripts/configure.py --model sol
+python3 -B skills/install-minisamantha/scripts/configure.py --model sol61
 ```
 
 ```sh
@@ -48,7 +52,7 @@ The helper checks the closed starter, temporary configuration, agent-specific `m
 Only after the operator confirms included usage and disabled overages, repeat the chosen preview command with `--apply --confirm-monthly-only`. For example, for Sol use
 
 ```sh
-python3 -B skills/install-minisamantha/scripts/configure.py --model sol --apply --confirm-monthly-only
+python3 -B skills/install-minisamantha/scripts/configure.py --model sol61 --apply --confirm-monthly-only
 ```
 
 The helper pins the verified profile order, OpenClaw runtime, primary and utility model for defaults and all agent entries, with an empty fallback list. It keeps a private rollback copy and leaves the gateway stopped. Review `openclaw --profile minisamantha config validate --json` and `openclaw --profile minisamantha models status --agent owner --json` privately. Continue with the [no-delivery check](install.md) only after confirming coverage. Check provider usage after that single turn. At a limit, stop and wait for renewal. Never add a paid fallback. Recheck after a login, plan, runtime or version change.

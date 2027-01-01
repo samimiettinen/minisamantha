@@ -176,7 +176,7 @@ def commission(root, model=None, voice=False, apply=False, confirmed=False, setu
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=PLANS)
+    parser.add_argument("--model", choices=PLANS, help="Medium effort. Prefer sol61 or opus. sol retains GPT-6.2 Sol.")
     parser.add_argument("--voice", action="store_true")
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--confirm-monthly-only", action="store_true",
@@ -196,7 +196,7 @@ def main():
         return 1
     print("Applied to closed profile." if args.apply else "Dry run passed. No config applied.")
     if args.model:
-        print(PLANS[args.model], "requires separate plan confirmation. Metadata cannot prove pricing.")
+        print(PLANS[args.model], "medium requires separate plan confirmation. Metadata cannot prove pricing.")
     return 0
 
 

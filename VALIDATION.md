@@ -1,5 +1,19 @@
 # Kit validation
 
+## Public archive and reader compatibility, 1 January 2027
+
+Automated maintainer review of the integration based on `9c72951`. The three previous topic snapshots match the trees already published in the main history. The optional [scoped readers](extensions/scoped-readers/README.md) use the starter's own policy and sibling video reader. No deployment configuration is included.
+
+| Check | Evidence |
+| --- | --- |
+| Python 3.12.13 and 3.14.6 on macOS, Node.js 26.15.1 LTS | 93 tests on each interpreter. This includes wrappers for 20 YouTube, 8 public archive, 38 scoped reader and 4 room speech tests. |
+| Public archive | Synthetic JSON and event-stream replies. Seven operations, request restrictions, revoked access, invalid responses and owner installation order. |
+| YouTube | Eight sequential caption pages, including a late correction. The first line carries the next offset for text-only consumers. A missing page, a different revision or a clipped source cannot establish complete coverage. |
+| Provider adapters | Local pi-ai 1.10.0 serialized both tools and a synthetic YouTube result for GPT-6.1 Sol and Claude Opus 5.5 at medium effort. The [adapter check](scripts/check_reader_adapters.mjs) stops before transmission. |
+| Publication | Gitleaks 8.30.1 reported zero findings in the locally reachable public history, metadata and working tree. The noreply check passed. |
+| Live acceptance | NOT RUN for this revision. Hosted inference, summary quality, public network responses, OpenClaw plugin loading, WhatsApp dispatch, incoming media, restore and independent review remain separate checks. |
+
+
 ## Single handoff and Node.js 26.15.1 LTS, 23 December 2026
 
 Automated maintainer review against public base `1bdfda5`. The [offline rehearsal](skills/install-minisamantha/references/t2a.md) uses fictional documents, synthetic transport data and local callbacks. It opens no listener and leaves the starter profile unchanged.

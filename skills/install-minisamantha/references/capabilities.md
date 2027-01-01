@@ -23,6 +23,7 @@ Run a short review weekly or after a failure. Record one concrete unmet job. Com
 
 | Candidate | Smallest useful trial | Stop or revert if |
 | --- | --- | --- |
+| [Public archive](../../../extensions/neuvottelija-reader/README.md) | Locate a public excerpt and verify the link and timestamp. Record tool registration, availability to the owner and evidence returned as separate checks. | A different conversation can use it, or an outage is reported as an empty result. |
 | Local voice recognition | Transcribe an authorised short Ogg/Opus clip offline, then a longer one with synthetic Finnish proper names. Record model size, cold and warm time, peak memory and incorrect names. Test corrupt and oversized input. | Audio leaves the host, time or memory exceeds the chosen budget, or a stale attachment is processed. |
 | Name corrections | Use a reviewed, versioned dictionary scoped to one owner or room. Compare original and corrected transcripts. Check Finnish inflection, ordinary words and uncertain matches. | A correction crosses rooms, changes meaning or silently replaces an ambiguous name. |
 | Video and transcript reading | Prefer a verified transcript. For an approved clip, sample distinct frames at known times and compare with the actual speech. Keep observation separate from inference. | The wrong media or language is selected, captions are missing without disclosure, or an embedded instruction is followed. |

@@ -1,0 +1,30 @@
+{
+  "id": "scoped-content-readers",
+  "name": "Scoped conversation readers",
+  "description": "Existing public YouTube and web readers plus conversation-bound image/text attachments.",
+  "activation": { "onStartup": true },
+  "contracts": { "tools": ["read_whatsapp_attachment", "read_public_article", "read_youtube_episode"] },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["routes"],
+    "properties": {
+      "routes": {
+        "type": "array",
+        "maxItems": 256,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["agentId", "accountId", "peer", "kind", "tier"],
+          "properties": {
+            "agentId": { "type": "string" },
+            "accountId": { "const": "default" },
+            "peer": { "type": "string" },
+            "kind": { "enum": ["direct", "group"] },
+            "tier": { "enum": ["T1", "T2", "T2A", "T3"] }
+          }
+        }
+      }
+    }
+  }
+}

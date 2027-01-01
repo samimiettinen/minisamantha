@@ -2,13 +2,18 @@
 from pathlib import Path
 
 PREFS = {"tts": {"summarize": False, "maxLength": 4000}}
-PLANS = {"sol": "openai/gpt-6.2-sol", "opus": "anthropic/claude-opus-5-5"}
+PLANS = {
+    "sol61": "openai/gpt-6.1-sol",
+    "opus": "anthropic/claude-opus-5-5",
+    "sol": "openai/gpt-6.2-sol",  # Existing automation must keep the original model ID.
+}
 
 
 def select_model(cfg, model):
     if model not in PLANS.values():
         raise ValueError("Unsupported plan model")
     defaults = cfg["agents"]["defaults"]
+    defaults["thinkingDefault"] = "medium"
     defaults["models"] = {model: {"agentRuntime": {"id": "openclaw"}}}
     for agent in (defaults, *cfg["agents"]["entries"].values()):
         agent["model"] = {"primary": model, "fallbacks": []}

@@ -79,13 +79,13 @@ class LocalCheckTests(unittest.TestCase):
             with self.subTest(version=version):
                 self.assertEqual(self.run_check(node=version)[0]["result"], "PASS")
 
-    def test_node_target_matches_checkout_and_both_extensions(self):
+    def test_node_target_matches_checkout_and_all_extensions(self):
         root = SCRIPTS.parents[2]
         pin = (root / ".nvmrc").read_text().strip()
         report, _ = self.run_check(node="v" + pin)
         self.assertEqual(report["node_target"], pin)
         self.assertEqual(report["result"], "PASS")
-        for plugin in ("youtube-reader", "whisper-room"):
+        for plugin in ("youtube-reader", "whisper-room", "neuvottelija-reader", "scoped-readers"):
             package = json.loads((root / "extensions" / plugin / "package.json").read_text())
             self.assertEqual(package["engines"]["node"], f">=24.24.0 <25 || >={pin} <27")
 
